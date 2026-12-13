@@ -1,0 +1,876 @@
+[gd_scene format=3 uid="uid://cqod0bg0t7b35"]
+
+[ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_x3xen"]
+[ext_resource type="Texture2D" uid="uid://bixdmtskx755x" path="res://assets/hiphop_bg.jpg" id="2_17m6u"]
+[ext_resource type="PackedScene" uid="uid://dfe80jirmls4v" path="res://player/player.tscn" id="2_76wy8"]
+[ext_resource type="Script" uid="uid://dicxbfg8r2vek" path="res://scripts/camera_2d.gd" id="3_17m6u"]
+[ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_p7msu"]
+[ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="6_x3xen"]
+[ext_resource type="PackedScene" uid="uid://bbpqsriliyote" path="res://scenes/fan.tscn" id="7_hdw81"]
+[ext_resource type="PackedScene" uid="uid://b1vhnn4qtijrt" path="res://scenes/finish.tscn" id="8_pnnj3"]
+[ext_resource type="PackedScene" path="res://scenes/tiles/road.tscn" id="tile_road"]
+[ext_resource type="PackedScene" path="res://scenes/tiles/brick.tscn" id="tile_brick"]
+
+[sub_resource type="RectangleShape2D" id="S_0"]
+size = Vector2(1312, 32)
+
+[sub_resource type="RectangleShape2D" id="S_1"]
+size = Vector2(2240, 32)
+
+[sub_resource type="RectangleShape2D" id="S_2"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="S_3"]
+size = Vector2(800, 32)
+
+[sub_resource type="RectangleShape2D" id="S_4"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="S_5"]
+size = Vector2(128, 64)
+
+[sub_resource type="RectangleShape2D" id="S_6"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="S_7"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="S_8"]
+size = Vector2(448, 96)
+
+[sub_resource type="RectangleShape2D" id="S_9"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="S_10"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="S_11"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="S_12"]
+size = Vector2(32, 320)
+
+[node name="HipHop1" type="Node2D" unique_id=733922102 node_paths=PackedStringArray("result_label", "timer_label", "hide_on_finish")]
+script = ExtResource("1_x3xen")
+result_label = NodePath("")
+timer_label = NodePath("")
+hide_on_finish = [NodePath(""), NodePath("")]
+fall_limit = 728.0
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1173601304]
+layer = -10
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=686007707]
+texture = ExtResource("2_17m6u")
+script = ExtResource("3_p7msu")
+
+[node name="Player" parent="." unique_id=595418270 instance=ExtResource("2_76wy8")]
+position = Vector2(106, 528)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1201255714]
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = -9999416
+limit_right = 10000001
+limit_bottom = 608
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+script = ExtResource("3_17m6u")
+
+[node name="CanvasLayer" parent="." unique_id=574447467 instance=ExtResource("6_x3xen")]
+
+[node name="Solid" type="StaticBody2D" parent="."]
+
+[node name="Ground1" type="CollisionShape2D" parent="Solid"]
+position = Vector2(656.0, 592.0)
+shape = SubResource("S_0")
+
+[node name="Ground2" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2528.0, 592.0)
+shape = SubResource("S_1")
+
+[node name="Ground3" type="CollisionShape2D" parent="Solid"]
+position = Vector2(3840.0, 592.0)
+shape = SubResource("S_2")
+
+[node name="Ground4" type="CollisionShape2D" parent="Solid"]
+position = Vector2(4720.0, 592.0)
+shape = SubResource("S_3")
+
+[node name="Brick1" type="CollisionShape2D" parent="Solid"]
+position = Vector2(928.0, 560.0)
+shape = SubResource("S_4")
+
+[node name="Brick2" type="CollisionShape2D" parent="Solid"]
+position = Vector2(1728.0, 544.0)
+shape = SubResource("S_5")
+
+[node name="Brick3" type="CollisionShape2D" parent="Solid"]
+position = Vector2(1856.0, 512.0)
+shape = SubResource("S_6")
+
+[node name="Brick4" type="CollisionShape2D" parent="Solid"]
+position = Vector2(2880.0, 544.0)
+shape = SubResource("S_7")
+
+[node name="Brick5" type="CollisionShape2D" parent="Solid"]
+position = Vector2(3328.0, 400.0)
+shape = SubResource("S_8")
+
+[node name="Brick6" type="CollisionShape2D" parent="Solid"]
+position = Vector2(4016.0, 560.0)
+shape = SubResource("S_9")
+
+[node name="Brick7" type="CollisionShape2D" parent="Solid"]
+position = Vector2(4112.0, 528.0)
+shape = SubResource("S_10")
+
+[node name="Brick8" type="CollisionShape2D" parent="Solid"]
+position = Vector2(4240.0, 560.0)
+shape = SubResource("S_11")
+
+[node name="Brick9" type="CollisionShape2D" parent="Solid"]
+position = Vector2(5104.0, 416.0)
+shape = SubResource("S_12")
+
+[node name="Tiles" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="Tiles"]
+
+[node name="Bricks" type="Node2D" parent="Tiles"]
+
+[node name="T0" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(0, 576)
+
+[node name="T1" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(32, 576)
+
+[node name="T2" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(64, 576)
+
+[node name="T3" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(96, 576)
+
+[node name="T4" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(128, 576)
+
+[node name="T5" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(160, 576)
+
+[node name="T6" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(192, 576)
+
+[node name="T7" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(224, 576)
+
+[node name="T8" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(256, 576)
+
+[node name="T9" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(288, 576)
+
+[node name="T10" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(320, 576)
+
+[node name="T11" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(352, 576)
+
+[node name="T12" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(384, 576)
+
+[node name="T13" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(416, 576)
+
+[node name="T14" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(448, 576)
+
+[node name="T15" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(480, 576)
+
+[node name="T16" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(512, 576)
+
+[node name="T17" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(544, 576)
+
+[node name="T18" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(576, 576)
+
+[node name="T19" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(608, 576)
+
+[node name="T20" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(640, 576)
+
+[node name="T21" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(672, 576)
+
+[node name="T22" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(704, 576)
+
+[node name="T23" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(736, 576)
+
+[node name="T24" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(768, 576)
+
+[node name="T25" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(800, 576)
+
+[node name="T26" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(832, 576)
+
+[node name="T27" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(864, 576)
+
+[node name="T28" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(896, 576)
+
+[node name="T29" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(928, 576)
+
+[node name="T30" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(960, 576)
+
+[node name="T31" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(992, 576)
+
+[node name="T32" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1024, 576)
+
+[node name="T33" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1056, 576)
+
+[node name="T34" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1088, 576)
+
+[node name="T35" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1120, 576)
+
+[node name="T36" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1152, 576)
+
+[node name="T37" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1184, 576)
+
+[node name="T38" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1216, 576)
+
+[node name="T39" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1248, 576)
+
+[node name="T40" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1280, 576)
+
+[node name="T41" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1408, 576)
+
+[node name="T42" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1440, 576)
+
+[node name="T43" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1472, 576)
+
+[node name="T44" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1504, 576)
+
+[node name="T45" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1536, 576)
+
+[node name="T46" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1568, 576)
+
+[node name="T47" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1600, 576)
+
+[node name="T48" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1632, 576)
+
+[node name="T49" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1664, 576)
+
+[node name="T50" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1696, 576)
+
+[node name="T51" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1728, 576)
+
+[node name="T52" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1760, 576)
+
+[node name="T53" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1792, 576)
+
+[node name="T54" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1824, 576)
+
+[node name="T55" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1856, 576)
+
+[node name="T56" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1888, 576)
+
+[node name="T57" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1920, 576)
+
+[node name="T58" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1952, 576)
+
+[node name="T59" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(1984, 576)
+
+[node name="T60" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2016, 576)
+
+[node name="T61" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2048, 576)
+
+[node name="T62" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2080, 576)
+
+[node name="T63" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2112, 576)
+
+[node name="T64" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2144, 576)
+
+[node name="T65" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2176, 576)
+
+[node name="T66" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2208, 576)
+
+[node name="T67" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2240, 576)
+
+[node name="T68" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2272, 576)
+
+[node name="T69" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2304, 576)
+
+[node name="T70" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2336, 576)
+
+[node name="T71" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2368, 576)
+
+[node name="T72" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2400, 576)
+
+[node name="T73" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2432, 576)
+
+[node name="T74" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2464, 576)
+
+[node name="T75" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2496, 576)
+
+[node name="T76" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2528, 576)
+
+[node name="T77" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2560, 576)
+
+[node name="T78" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2592, 576)
+
+[node name="T79" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2624, 576)
+
+[node name="T80" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2656, 576)
+
+[node name="T81" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2688, 576)
+
+[node name="T82" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2720, 576)
+
+[node name="T83" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2752, 576)
+
+[node name="T84" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2784, 576)
+
+[node name="T85" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2816, 576)
+
+[node name="T86" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2848, 576)
+
+[node name="T87" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2880, 576)
+
+[node name="T88" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2912, 576)
+
+[node name="T89" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2944, 576)
+
+[node name="T90" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(2976, 576)
+
+[node name="T91" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3008, 576)
+
+[node name="T92" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3040, 576)
+
+[node name="T93" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3072, 576)
+
+[node name="T94" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3104, 576)
+
+[node name="T95" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3136, 576)
+
+[node name="T96" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3168, 576)
+
+[node name="T97" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3200, 576)
+
+[node name="T98" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3232, 576)
+
+[node name="T99" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3264, 576)
+
+[node name="T100" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3296, 576)
+
+[node name="T101" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3328, 576)
+
+[node name="T102" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3360, 576)
+
+[node name="T103" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3392, 576)
+
+[node name="T104" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3424, 576)
+
+[node name="T105" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3456, 576)
+
+[node name="T106" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3488, 576)
+
+[node name="T107" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3520, 576)
+
+[node name="T108" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3552, 576)
+
+[node name="T109" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3584, 576)
+
+[node name="T110" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3616, 576)
+
+[node name="T111" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3744, 576)
+
+[node name="T112" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3776, 576)
+
+[node name="T113" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3808, 576)
+
+[node name="T114" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3840, 576)
+
+[node name="T115" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3872, 576)
+
+[node name="T116" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(3904, 576)
+
+[node name="T117" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4320, 576)
+
+[node name="T118" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4352, 576)
+
+[node name="T119" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4384, 576)
+
+[node name="T120" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4416, 576)
+
+[node name="T121" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4448, 576)
+
+[node name="T122" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4480, 576)
+
+[node name="T123" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4512, 576)
+
+[node name="T124" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4544, 576)
+
+[node name="T125" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4576, 576)
+
+[node name="T126" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4608, 576)
+
+[node name="T127" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4640, 576)
+
+[node name="T128" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4672, 576)
+
+[node name="T129" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4704, 576)
+
+[node name="T130" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4736, 576)
+
+[node name="T131" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4768, 576)
+
+[node name="T132" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4800, 576)
+
+[node name="T133" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4832, 576)
+
+[node name="T134" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4864, 576)
+
+[node name="T135" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4896, 576)
+
+[node name="T136" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4928, 576)
+
+[node name="T137" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4960, 576)
+
+[node name="T138" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(4992, 576)
+
+[node name="T139" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(5024, 576)
+
+[node name="T140" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(5056, 576)
+
+[node name="T141" parent="Tiles/Ground" instance=ExtResource("tile_road")]
+position = Vector2(5088, 576)
+
+[node name="T142" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(896, 544)
+
+[node name="T143" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(928, 544)
+
+[node name="T144" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1664, 512)
+
+[node name="T145" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1696, 512)
+
+[node name="T146" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1728, 512)
+
+[node name="T147" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1760, 512)
+
+[node name="T148" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1664, 544)
+
+[node name="T149" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1696, 544)
+
+[node name="T150" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1728, 544)
+
+[node name="T151" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1760, 544)
+
+[node name="T152" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1792, 448)
+
+[node name="T153" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1824, 448)
+
+[node name="T154" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1856, 448)
+
+[node name="T155" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1888, 448)
+
+[node name="T156" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1792, 480)
+
+[node name="T157" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1824, 480)
+
+[node name="T158" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1856, 480)
+
+[node name="T159" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1888, 480)
+
+[node name="T160" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1792, 512)
+
+[node name="T161" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1824, 512)
+
+[node name="T162" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1856, 512)
+
+[node name="T163" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1888, 512)
+
+[node name="T164" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1792, 544)
+
+[node name="T165" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1824, 544)
+
+[node name="T166" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1856, 544)
+
+[node name="T167" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(1888, 544)
+
+[node name="T168" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(2848, 512)
+
+[node name="T169" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(2880, 512)
+
+[node name="T170" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(2848, 544)
+
+[node name="T171" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(2880, 544)
+
+[node name="T172" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3104, 352)
+
+[node name="T173" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3136, 352)
+
+[node name="T174" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3168, 352)
+
+[node name="T175" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3200, 352)
+
+[node name="T176" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3232, 352)
+
+[node name="T177" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3264, 352)
+
+[node name="T178" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3296, 352)
+
+[node name="T179" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3328, 352)
+
+[node name="T180" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3360, 352)
+
+[node name="T181" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3392, 352)
+
+[node name="T182" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3424, 352)
+
+[node name="T183" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3456, 352)
+
+[node name="T184" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3488, 352)
+
+[node name="T185" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3520, 352)
+
+[node name="T186" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3104, 384)
+
+[node name="T187" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3136, 384)
+
+[node name="T188" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3168, 384)
+
+[node name="T189" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3200, 384)
+
+[node name="T190" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3232, 384)
+
+[node name="T191" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3264, 384)
+
+[node name="T192" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3296, 384)
+
+[node name="T193" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3328, 384)
+
+[node name="T194" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3360, 384)
+
+[node name="T195" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3392, 384)
+
+[node name="T196" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3424, 384)
+
+[node name="T197" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3456, 384)
+
+[node name="T198" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3488, 384)
+
+[node name="T199" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3520, 384)
+
+[node name="T200" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3104, 416)
+
+[node name="T201" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3136, 416)
+
+[node name="T202" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3168, 416)
+
+[node name="T203" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3200, 416)
+
+[node name="T204" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3232, 416)
+
+[node name="T205" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3264, 416)
+
+[node name="T206" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3296, 416)
+
+[node name="T207" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3328, 416)
+
+[node name="T208" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3360, 416)
+
+[node name="T209" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3392, 416)
+
+[node name="T210" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3424, 416)
+
+[node name="T211" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3456, 416)
+
+[node name="T212" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3488, 416)
+
+[node name="T213" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3520, 416)
+
+[node name="T214" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(3968, 544)
+
+[node name="T215" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4000, 544)
+
+[node name="T216" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4032, 544)
+
+[node name="T217" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4064, 512)
+
+[node name="T218" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4096, 512)
+
+[node name="T219" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4128, 512)
+
+[node name="T220" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4192, 544)
+
+[node name="T221" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4224, 544)
+
+[node name="T222" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(4256, 544)
+
+[node name="T223" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 256)
+
+[node name="T224" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 288)
+
+[node name="T225" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 320)
+
+[node name="T226" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 352)
+
+[node name="T227" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 384)
+
+[node name="T228" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 416)
+
+[node name="T229" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 448)
+
+[node name="T230" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 480)
+
+[node name="T231" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 512)
+
+[node name="T232" parent="Tiles/Bricks" instance=ExtResource("tile_brick")]
+position = Vector2(5088, 544)
+
+[node name="Fans" type="Node2D" parent="."]
+
+[node name="Fan1" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(500, 528)
+
+[node name="Fan2" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(1360, 468)
+
+[node name="Fan3" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(1720, 464)
+
+[node name="Fan4" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(1850, 400)
+
+[node name="Fan5" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(2200, 528)
+
+[node name="Fan6" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(2400, 528)
+
+[node name="Fan7" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(2600, 528)
+
+[node name="Fan8" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(3300, 528)
+
+[node name="Fan9" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(3696, 468)
+
+[node name="Fan10" parent="Fans" instance=ExtResource("7_hdw81")]
+position = Vector2(4110, 464)
+
+[node name="Finish" parent="." instance=ExtResource("8_pnnj3")]
+position = Vector2(4700, 505)

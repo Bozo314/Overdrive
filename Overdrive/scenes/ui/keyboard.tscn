@@ -1,0 +1,1220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/keyboard_view.gd" id="1_kb"]
+[ext_resource type="StyleBox" path="res://ui/styles/key_idle.tres" id="2_idle"]
+[ext_resource type="StyleBox" path="res://ui/styles/key_game.tres" id="3_game"]
+[ext_resource type="StyleBox" path="res://ui/styles/key_pressed_game.tres" id="4_pg"]
+[ext_resource type="StyleBox" path="res://ui/styles/key_pressed_other.tres" id="5_po"]
+[ext_resource type="LabelSettings" path="res://ui/labels/key_dim.tres" id="6_kd"]
+[ext_resource type="LabelSettings" path="res://ui/labels/key_white.tres" id="7_kw"]
+[ext_resource type="LabelSettings" path="res://ui/labels/key_black.tres" id="8_kb"]
+[ext_resource type="LabelSettings" path="res://ui/labels/status.tres" id="9_st"]
+[ext_resource type="LabelSettings" path="res://ui/labels/status_done.tres" id="10_sd"]
+[ext_resource type="LabelSettings" path="res://ui/labels/small.tres" id="11_sm"]
+
+[node name="Keyboard" type="VBoxContainer"]
+theme_override_constants/separation = 3
+script = ExtResource("1_kb")
+style_idle = ExtResource("2_idle")
+style_game = ExtResource("3_game")
+style_pressed_game = ExtResource("4_pg")
+style_pressed_other = ExtResource("5_po")
+text_dim = ExtResource("6_kd")
+text_white = ExtResource("7_kw")
+text_black = ExtResource("8_kb")
+status_normal = ExtResource("9_st")
+status_done = ExtResource("10_sd")
+
+[node name="Row1" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Esc" type="Panel" parent="Row1"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194305
+
+[node name="Text" type="Label" parent="Row1/Esc"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Esc"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row2" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Backtick" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 96
+
+[node name="Text" type="Label" parent="Row2/Backtick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "`"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="1" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 49
+
+[node name="Text" type="Label" parent="Row2/1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 50
+
+[node name="Text" type="Label" parent="Row2/2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 51
+
+[node name="Text" type="Label" parent="Row2/3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="4" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 52
+
+[node name="Text" type="Label" parent="Row2/4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "4"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 53
+
+[node name="Text" type="Label" parent="Row2/5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "5"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="6" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 54
+
+[node name="Text" type="Label" parent="Row2/6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "6"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="7" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 55
+
+[node name="Text" type="Label" parent="Row2/7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "7"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="8" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 56
+
+[node name="Text" type="Label" parent="Row2/8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "8"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 57
+
+[node name="Text" type="Label" parent="Row2/9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "9"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="0" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 48
+
+[node name="Text" type="Label" parent="Row2/0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minus" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 45
+
+[node name="Text" type="Label" parent="Row2/Minus"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "-"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Equal" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 61
+
+[node name="Text" type="Label" parent="Row2/Equal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "="
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Backspace" type="Panel" parent="Row2"]
+custom_minimum_size = Vector2(63, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194308
+
+[node name="Text" type="Label" parent="Row2/Backspace"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Bksp"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row3" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Tab" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194306
+
+[node name="Text" type="Label" parent="Row3/Tab"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tab"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Q" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 81
+
+[node name="Text" type="Label" parent="Row3/Q"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Q"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="W" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 87
+
+[node name="Text" type="Label" parent="Row3/W"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "W"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="E" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 69
+
+[node name="Text" type="Label" parent="Row3/E"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "E"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="R" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 82
+
+[node name="Text" type="Label" parent="Row3/R"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "R"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 84
+
+[node name="Text" type="Label" parent="Row3/T"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "T"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Y" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 89
+
+[node name="Text" type="Label" parent="Row3/Y"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Y"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="U" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 85
+
+[node name="Text" type="Label" parent="Row3/U"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "U"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="I" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 73
+
+[node name="Text" type="Label" parent="Row3/I"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "I"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="O" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 79
+
+[node name="Text" type="Label" parent="Row3/O"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "O"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 80
+
+[node name="Text" type="Label" parent="Row3/P"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "P"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BracketLeft" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 91
+
+[node name="Text" type="Label" parent="Row3/BracketLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "["
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BracketRight" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 93
+
+[node name="Text" type="Label" parent="Row3/BracketRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "]"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Backslash" type="Panel" parent="Row3"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 92
+
+[node name="Text" type="Label" parent="Row3/Backslash"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "\\"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row4" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Caps" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(54.75, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194329
+
+[node name="Text" type="Label" parent="Row4/Caps"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Caps"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="A" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 65
+
+[node name="Text" type="Label" parent="Row4/A"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "A"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="S" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 83
+
+[node name="Text" type="Label" parent="Row4/S"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "S"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 68
+
+[node name="Text" type="Label" parent="Row4/D"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "D"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="F" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 70
+
+[node name="Text" type="Label" parent="Row4/F"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "F"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="G" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 71
+
+[node name="Text" type="Label" parent="Row4/G"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "G"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="H" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 72
+
+[node name="Text" type="Label" parent="Row4/H"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "H"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="J" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 74
+
+[node name="Text" type="Label" parent="Row4/J"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "J"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="K" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 75
+
+[node name="Text" type="Label" parent="Row4/K"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "K"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="L" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 76
+
+[node name="Text" type="Label" parent="Row4/L"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "L"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Semicolon" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 59
+
+[node name="Text" type="Label" parent="Row4/Semicolon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ";"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Apostrophe" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 39
+
+[node name="Text" type="Label" parent="Row4/Apostrophe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "'"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Enter" type="Panel" parent="Row4"]
+custom_minimum_size = Vector2(71.25, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194309
+
+[node name="Text" type="Label" parent="Row4/Enter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Enter"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row5" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="ShiftLeft" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(71.25, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194325
+
+[node name="Text" type="Label" parent="Row5/ShiftLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Shift"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Z" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 90
+
+[node name="Text" type="Label" parent="Row5/Z"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Z"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="X" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 88
+
+[node name="Text" type="Label" parent="Row5/X"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "X"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="C" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 67
+
+[node name="Text" type="Label" parent="Row5/C"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "C"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="V" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 86
+
+[node name="Text" type="Label" parent="Row5/V"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "V"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="B" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 66
+
+[node name="Text" type="Label" parent="Row5/B"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "B"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="N" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 78
+
+[node name="Text" type="Label" parent="Row5/N"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "N"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="M" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 77
+
+[node name="Text" type="Label" parent="Row5/M"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "M"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Comma" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 44
+
+[node name="Text" type="Label" parent="Row5/Comma"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ","
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Period" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 46
+
+[node name="Text" type="Label" parent="Row5/Period"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "."
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slash" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 47
+
+[node name="Text" type="Label" parent="Row5/Slash"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "/"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShiftRight" type="Panel" parent="Row5"]
+custom_minimum_size = Vector2(87.75, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194325
+
+[node name="Text" type="Label" parent="Row5/ShiftRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Shift"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row6" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CtrlLeft" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194326
+
+[node name="Text" type="Label" parent="Row6/CtrlLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ctrl"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AltLeft" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194328
+
+[node name="Text" type="Label" parent="Row6/AltLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Alt"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Space" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(195, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 32
+
+[node name="Text" type="Label" parent="Row6/Space"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Space"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AltRight" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194328
+
+[node name="Text" type="Label" parent="Row6/AltRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Alt"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CtrlRight" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(46.5, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194326
+
+[node name="Text" type="Label" parent="Row6/CtrlRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ctrl"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Delete" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(38.25, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194312
+
+[node name="Text" type="Label" parent="Row6/Delete"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Del"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Left" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194319
+
+[node name="Text" type="Label" parent="Row6/Left"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "<"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Up" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194320
+
+[node name="Text" type="Label" parent="Row6/Up"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "^"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Down" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194322
+
+[node name="Text" type="Label" parent="Row6/Down"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "v"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="Panel" parent="Row6"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_idle")
+metadata/code = 4194321
+
+[node name="Text" type="Label" parent="Row6/Right"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ">"
+label_settings = ExtResource("7_kw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 2
+text = "KEYS HIT: 0 / 54"
+label_settings = ExtResource("9_st")
+horizontal_alignment = 1
+
+[node name="Total" type="Label" parent="."]
+layout_mode = 2
+text = "Total key presses: 0"
+label_settings = ExtResource("11_sm")
+horizontal_alignment = 1

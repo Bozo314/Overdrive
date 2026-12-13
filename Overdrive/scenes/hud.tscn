@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://jvmb7pefo6pw"]
+
+[ext_resource type="LabelSettings" uid="uid://dvm1344q0w5bo" path="res://fonts/hud_text.tres" id="1_uo2fv"]
+[ext_resource type="Script" uid="uid://hp32a1q3gcxx" path="res://scripts/label.gd" id="2_047uy"]
+[ext_resource type="Script" uid="uid://cewdfxpmi4u0i" path="res://scripts/label_2.gd" id="3_5pdws"]
+[ext_resource type="Script" uid="uid://cka8qjf50fagv" path="res://scripts/timer.gd" id="4_hd3ao"]
+[ext_resource type="LabelSettings" uid="uid://b3tukstdo2wv4" path="res://fonts/title_text.tres" id="5_0i1j5"]
+[ext_resource type="LabelSettings" path="res://fonts/hud_fans.tres" id="6_fans"]
+[ext_resource type="LabelSettings" path="res://fonts/hud_timer.tres" id="7_timer"]
+[ext_resource type="LabelSettings" path="res://fonts/hud_volume.tres" id="8_vol"]
+[ext_resource type="LabelSettings" path="res://fonts/result_text.tres" id="9_result"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=574447467]
+
+[node name="Volume" type="Label" parent="." groups=["hide_on_finish"] unique_id=266407961]
+offset_left = 32.0
+offset_top = 636.0
+offset_right = 532.0
+offset_bottom = 700.0
+theme_override_font_sizes/font_size = 48
+label_settings = ExtResource("8_vol")
+vertical_alignment = 1
+script = ExtResource("2_047uy")
+
+[node name="Fans" type="Label" parent="." groups=["hide_on_finish"] unique_id=451220401]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 432.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 36
+label_settings = ExtResource("6_fans")
+vertical_alignment = 1
+script = ExtResource("3_5pdws")
+
+[node name="Timer" type="Label" parent="." unique_id=1749370660]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -432.0
+offset_top = 20.0
+offset_right = -32.0
+offset_bottom = 76.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 36
+label_settings = ExtResource("7_timer")
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("4_hd3ao")
+
+[node name="Result" type="Label" parent="." unique_id=986072189]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -220.0
+offset_right = 450.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+label_settings = ExtResource("9_result")
+horizontal_alignment = 1
+vertical_alignment = 1

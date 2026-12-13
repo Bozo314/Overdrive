@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://bedx5qrtvybqr"]
+
+[ext_resource type="Script" uid="uid://d1pmoxj7upslw" path="res://scripts/opening_scene.gd" id="1_open"]
+[ext_resource type="AudioStream" uid="uid://q8lsjo5xem4l" path="res://sounds/phone_ring.wav" id="3_ring"]
+[ext_resource type="AudioStream" uid="uid://2syutnyanbi7" path="res://sounds/hangup.wav" id="4_hang"]
+[ext_resource type="Texture2D" uid="uid://dfemk6yevgvfl" path="res://assets/rock_bg.jpg" id="14_rbkd8"]
+[ext_resource type="Texture2D" uid="uid://btc0raobb1ckt" path="res://assets/vn/jenna_bad_news.png" id="jenna_bad_news"]
+[ext_resource type="Texture2D" uid="uid://dtmkdv8botcb5" path="res://assets/vn/jenna_point.png" id="jenna_point"]
+[ext_resource type="Texture2D" uid="uid://tlgk63q67w0b" path="res://assets/vn/jenna_snarky.png" id="jenna_snarky"]
+[ext_resource type="Texture2D" uid="uid://cxsvood8ckbor" path="res://assets/vn/jenna_uhhh.png" id="jenna_uhhh"]
+[ext_resource type="Texture2D" uid="uid://cwruvw2qo8bwc" path="res://assets/vn/mc_concerned.png" id="mc_concerned"]
+[ext_resource type="Texture2D" uid="uid://djdfmiypy7o5o" path="res://assets/vn/mc_confused.png" id="mc_confused"]
+[ext_resource type="Texture2D" uid="uid://7jo3swfr4rb" path="res://assets/vn/mc_grossed_out.png" id="mc_grossed_out"]
+[ext_resource type="Texture2D" uid="uid://blt50rhht7um4" path="res://assets/vn/mc_meh.png" id="mc_meh"]
+[ext_resource type="Texture2D" uid="uid://cnvfxa0op5pm5" path="res://assets/vn/mc_shocked.png" id="mc_shocked"]
+[ext_resource type="Texture2D" uid="uid://7qakk2ygibmc" path="res://assets/vn/mc_smile.png" id="mc_smile"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0.06, 0.06, 0.08, 0.92)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.88, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Opening" type="Control" unique_id=1162305825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_open")
+left_faces = Dictionary[String, Texture2D]({
+"concerned": ExtResource("mc_concerned"),
+"confused": ExtResource("mc_confused"),
+"grossed_out": ExtResource("mc_grossed_out"),
+"meh": ExtResource("mc_meh"),
+"shocked": ExtResource("mc_shocked"),
+"smile": ExtResource("mc_smile")
+})
+right_faces = Dictionary[String, Texture2D]({
+"bad_news": ExtResource("jenna_bad_news"),
+"point": ExtResource("jenna_point"),
+"snarky": ExtResource("jenna_snarky"),
+"uhhh": ExtResource("jenna_uhhh")
+})
+name_colors = Dictionary[String, Color]({
+"Bandmember 1": Color(0.75, 0.75, 0.85, 1),
+"Bandmember 2": Color(0.75, 0.75, 0.85, 1),
+"Jenna": Color(1, 0.4, 0.75, 1),
+"Player": Color(0.1, 0.94, 0.94, 1)
+})
+sounds = Dictionary[String, AudioStream]({
+"hangup": ExtResource("4_hang"),
+"ring": ExtResource("3_ring")
+})
+room_texture = ExtResource("14_rbkd8")
+script_text = "@black
+@sound ring
+@wait 4.6
+Player: !!!
+Player: WAZZAAHHp
+Jenna: Mm heyyy.....
+Player: We going to band practice today?
+Jenna: Mhmmm like kindaaaa. We've kinda like got some news for ya mmkayy? Come over.
+Player: Ay ay, On my way!
+@sound hangup
+@wait 1.8
+> (Another day of rehearsals with my good pals, This 'bouta be hype!!)
+@room
+Jenna[snarky]: Just on time, {player}.
+Player[smile]: Hey Gang! ^^
+Bandmember 1: Whats up {player}...
+Bandmember 2: Hey.
+Jenna[uhhh]: Sooo, we've got summthing to tell ya
+Jenna[point]: We got noticed by a biiiig pop group, and we've been invited to OPEN FOR THEM. EEEEKKK !!!!!
+Player[smile]: !! REALLY?
+Player[smile]: THIS IS GREAT NEWS, we must start practicing immediately!
+Jenna[uhhh]: Oh, right.
+Player[confused]: ?
+Jenna[bad_news]: You're kinda likeeeeee mmm-
+Jenna[bad_news]: not part of this band anymoree. Yikes
+Player[shocked]: ..What?
+Jenna[point]: Yea!, so basically your job here is donezo. I dunnoo it's kinda like, your vibe doesn't really fit in with the rest of uss (no offense or anythingg) and we like found someone better mkay?
+Player[meh]: ...
+Player[concerned]: I thought we built a strong bond over these 6 months.
+Jenna[snarky]: Okay so, no. wellanywaysitwasnicehavingyouwithus buhBYEE.
+@black
+@wait 1.0
+Player[grossed_out]: What the hell.
+Player[grossed_out]: I'll get my payback for this heartbreak they've caused me."
+
+[node name="Background" type="TextureRect" parent="." unique_id=365815614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=325684611]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3529412)
+
+[node name="Black" type="ColorRect" parent="." unique_id=1424467293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RightCharacter" type="TextureRect" parent="." unique_id=891849869]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 40.0
+offset_right = 1284.0
+offset_bottom = 680.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftCharacter" type="TextureRect" parent="." unique_id=1531787548]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 830.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1300464764]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 500.0
+offset_right = 1240.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Name" type="Label" parent="DialogueBox" unique_id=928444145]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 6.0
+offset_right = 1176.0
+offset_bottom = 56.0
+text = "NAME"
+
+[node name="Text" type="Label" parent="DialogueBox" unique_id=1799679867]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 1176.0
+offset_bottom = 160.0
+text = "Dialogue"
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="DialogueBox" unique_id=82856823]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 158.0
+offset_right = 1176.0
+offset_bottom = 188.0
+text = "Enter: next"
+horizontal_alignment = 2
+
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=339410897]

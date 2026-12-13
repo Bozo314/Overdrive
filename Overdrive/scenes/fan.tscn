@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bbpqsriliyote"]
+
+[ext_resource type="Script" uid="uid://du1p24n3bg83g" path="res://scripts/fan.gd" id="1_p64dw"]
+[ext_resource type="Texture2D" uid="uid://dn05cdkga0bf6" path="res://assets/FAN B.png" id="2_b17ye"]
+[ext_resource type="Texture2D" uid="uid://t7pxaqtwx3yr" path="res://assets/FAN II.png" id="3_nu1et"]
+[ext_resource type="Texture2D" uid="uid://dfecur3twpcnb" path="res://assets/FAN M.png" id="4_y4shf"]
+[ext_resource type="Texture2D" uid="uid://dnxy85a8eu20r" path="res://assets/FAN R.png" id="5_ccgpo"]
+[ext_resource type="Texture2D" uid="uid://bi6yhmb4bjn84" path="res://assets/FAN SF.png" id="6_krpdk"]
+[ext_resource type="Texture2D" uid="uid://byeqiu1yh3bm5" path="res://assets/FAN SG.png" id="7_k2qem"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fmgyj"]
+radius = 8.0
+
+[node name="Fan" type="Area2D" unique_id=1598671104]
+script = ExtResource("1_p64dw")
+textures = Array[Texture2D]([ExtResource("2_b17ye"), ExtResource("3_nu1et"), ExtResource("4_y4shf"), ExtResource("5_ccgpo"), ExtResource("6_krpdk"), ExtResource("7_k2qem")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1117740891]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=829198281]
+shape = SubResource("CircleShape2D_fmgyj")

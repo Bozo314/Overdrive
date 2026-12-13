@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cmssrincwdw84"]
+
+[ext_resource type="Texture2D" path="res://assets/drummer.png" id="drummer_tex"]
+[ext_resource type="LabelSettings" path="res://fonts/hud_sequence.tres" id="seq_style"]
+
+[ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_o6834"]
+[ext_resource type="Texture2D" uid="uid://dfemk6yevgvfl" path="res://assets/rock_bg.jpg" id="2_7erep"]
+[ext_resource type="Script" uid="uid://3henn8l4fbxm" path="res://scripts/rock.gd" id="2_08n5t"]
+[ext_resource type="Texture2D" uid="uid://dg1m0pojrn7s1" path="res://Untitled614_20261212235928.png" id="2_oaoul"]
+[ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_dugs0"]
+[ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="6_oaoul"]
+
+[node name="Rock2" type="Node2D" unique_id=203541237 node_paths=PackedStringArray("result_label")]
+script = ExtResource("1_o6834")
+level_id = "rock_2"
+result_label = NodePath("")
+timed = false
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1605989706]
+layer = -10
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1289722104]
+texture = ExtResource("2_7erep")
+script = ExtResource("3_dugs0")
+
+[node name="LeftCrowd" type="Node2D" parent="." unique_id=239126381]
+scale = Vector2(0.18, 0.18)
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftCrowd" unique_id=1668918325]
+texture = ExtResource("2_oaoul")
+centered = false
+offset = Vector2(-3555, -2000)
+
+[node name="RightCrowd" type="Node2D" parent="." unique_id=1608276758]
+scale = Vector2(0.18, 0.18)
+
+[node name="Sprite2D" type="Sprite2D" parent="RightCrowd" unique_id=513546203]
+texture = ExtResource("2_oaoul")
+centered = false
+offset = Vector2(0, -2000)
+
+[node name="Drummer" type="Sprite2D" parent="." unique_id=1253201639]
+position = Vector2(640, 500)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("drummer_tex")
+
+
+[node name="Stage" type="Node2D" parent="." unique_id=726499760 node_paths=PackedStringArray("left_crowd", "right_crowd", "sequence_label")]
+script = ExtResource("2_08n5t")
+left_crowd = NodePath("../LeftCrowd")
+right_crowd = NodePath("../RightCrowd")
+sequence_label = NodePath("../RockHUD/Sequence")
+reach_distance = 100.0
+burnout = true
+ground_y = 600.0
+push_back = 200.0
+
+[node name="CanvasLayer" parent="." unique_id=574447467 instance=ExtResource("6_oaoul")]
+
+[node name="RockHUD" type="CanvasLayer" parent="."]
+
+[node name="Sequence" type="Label" parent="RockHUD" groups=["hide_on_finish"]]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 200.0
+grow_horizontal = 2
+text = "CHARGE"
+label_settings = ExtResource("seq_style")
+horizontal_alignment = 1

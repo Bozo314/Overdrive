@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://cpj4rbn1dt4qp"]
+
+[ext_resource type="Script" uid="uid://cqv27hplsdnqe" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://bu3tg28cl11rt" path="res://fonts/SedgwickAveDisplay-Regular.ttf" id="2_title"]
+[ext_resource type="Texture2D" uid="uid://btldidyimjpjh" path="res://assets/ui/title_screen.jpg" id="3_art"]
+[ext_resource type="Texture2D" uid="uid://bqiqf36pcbrt2" path="res://assets/ui/play_clicked.png" id="4_pc"]
+[ext_resource type="Texture2D" uid="uid://dkcvb1vq5oxvm" path="res://assets/ui/play_regular.png" id="4_pr"]
+[ext_resource type="Texture2D" uid="uid://bpa1xtnu5vcyt" path="res://assets/ui/settings_clicked.png" id="5_sc"]
+[ext_resource type="Texture2D" uid="uid://y35fdhvqj0r6" path="res://assets/ui/settings_regular.png" id="5_sr"]
+[ext_resource type="Texture2D" uid="uid://c1vo01dvy3r68" path="res://assets/ui/credits_clicked.png" id="6_cc"]
+[ext_resource type="Texture2D" uid="uid://cgd3542ijvewa" path="res://assets/ui/credits_regular.png" id="6_cr"]
+[ext_resource type="StyleBox" path="res://ui/styles/panel.tres" id="7_panel"]
+[ext_resource type="StyleBox" path="res://ui/styles/button_focus.tres" id="8_bf"]
+[ext_resource type="StyleBox" path="res://ui/styles/button_hover.tres" id="8_bh"]
+[ext_resource type="StyleBox" path="res://ui/styles/button_normal.tres" id="8_bn"]
+[ext_resource type="StyleBox" path="res://ui/styles/button_pressed.tres" id="8_bp"]
+[ext_resource type="LabelSettings" path="res://ui/labels/body.tres" id="9_body"]
+[ext_resource type="LabelSettings" path="res://ui/labels/credits.tres" id="9_cred"]
+[ext_resource type="LabelSettings" path="res://ui/labels/heading.tres" id="9_head"]
+[ext_resource type="FontFile" uid="uid://cjxl3cq0yaj8i" path="res://fonts/PermanentMarker-Regular.ttf" id="10_marker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/keyboard.tscn" id="11_kb"]
+
+[node name="MainMenu" type="Control" unique_id=640863655]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BG" type="TextureRect" parent="." unique_id=1408194276]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_art")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TitlePlaceholder" type="Label" parent="." unique_id=1503125727]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 90.0
+offset_right = 560.0
+offset_bottom = 290.0
+rotation = -0.17
+pivot_offset = Vector2(260, 100)
+theme_override_colors/font_color = Color(0.1, 0.94, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.3, 0.3, 1)
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 110
+text = "OVERDRIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=755193937]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 363.0
+offset_right = 260.0
+offset_bottom = 440.0
+texture_normal = ExtResource("4_pr")
+texture_pressed = ExtResource("4_pc")
+texture_hover = ExtResource("4_pc")
+texture_focused = ExtResource("4_pc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=1804269304]
+layout_mode = 0
+offset_left = 96.5
+offset_top = 451.5
+offset_right = 261.5
+offset_bottom = 525.5
+texture_normal = ExtResource("5_sr")
+texture_pressed = ExtResource("5_sc")
+texture_hover = ExtResource("5_sc")
+texture_focused = ExtResource("5_sc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CreditsButton" type="TextureButton" parent="." unique_id=333774317]
+layout_mode = 0
+offset_left = 97.5
+offset_top = 538.0
+offset_right = 261.5
+offset_bottom = 610.5
+texture_normal = ExtResource("6_cr")
+texture_pressed = ExtResource("6_cc")
+texture_hover = ExtResource("6_cc")
+texture_focused = ExtResource("6_cc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsPanel" type="ColorRect" parent="." unique_id=1999470624]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="SettingsPanel" unique_id=874540600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="SettingsPanel/Center" unique_id=1701696210]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_panel")
+
+[node name="Box" type="VBoxContainer" parent="SettingsPanel/Center/Panel" unique_id=1890788361]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="SettingsPanel/Center/Panel/Box" unique_id=1457085845]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = ExtResource("9_head")
+horizontal_alignment = 1
+
+[node name="SoundRow" type="HBoxContainer" parent="SettingsPanel/Center/Panel/Box" unique_id=216232710]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Sound" type="Label" parent="SettingsPanel/Center/Panel/Box/SoundRow" unique_id=754189991]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "SOUND"
+label_settings = ExtResource("9_body")
+
+[node name="SoundSlider" type="HSlider" parent="SettingsPanel/Center/Panel/Box/SoundRow" unique_id=1119502861]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Fullscreen" type="CheckButton" parent="SettingsPanel/Center/Panel/Box" unique_id=1811112454]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_marker")
+theme_override_font_sizes/font_size = 30
+text = "FULLSCREEN"
+
+[node name="Keyboard" parent="SettingsPanel/Center/Panel/Box" unique_id=2031732174 instance=ExtResource("11_kb")]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="SettingsPanel/Center/Panel/Box" unique_id=1996640790 groups=["menu_button"]]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_marker")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("8_bn")
+theme_override_styles/pressed = ExtResource("8_bp")
+theme_override_styles/hover = ExtResource("8_bh")
+theme_override_styles/focus = ExtResource("8_bf")
+text = "BACK"
+
+[node name="CreditsPanel" type="ColorRect" parent="." unique_id=319873913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="CreditsPanel" unique_id=935647109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CreditsPanel/Center" unique_id=292095077]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("7_panel")
+
+[node name="Box" type="VBoxContainer" parent="CreditsPanel/Center/Panel" unique_id=1643079840]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CreditsPanel/Center/Panel/Box" unique_id=456387246]
+layout_mode = 2
+text = "CREDITS"
+label_settings = ExtResource("9_head")
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="CreditsPanel/Center/Panel/Box" unique_id=1895303490]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+text = "OVERDRIVE
+Made for the MFG Gamblers Jam: Cranked to 11
+
+Team: Celino Jayasinghe, Berry Akram and Lana Shady
+
+MUSIC
+Menu: \"Can Be So Beautiful\" by cinameng
+Hip-hop: \"Try me!\" by iamoneabe (CC0)
+Waltz: \"Snowfall\" by Kistol (CC0)
+Country: \"Down the river\" by Komiku (CC0)
+EDM: \"Technological Messup\" by Centurion_of_war (CC0)
+Rock: \"Unchained Destiny\" by nene (CC0)
+All tracks from OpenGameArt.org
+
+FONTS
+Sedgwick Ave Display (SIL OFL) and Permanent Marker (Apache 2.0), from Google Fonts"
+label_settings = ExtResource("9_cred")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="CreditsPanel/Center/Panel/Box" unique_id=1403497499 groups=["menu_button"]]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_marker")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("8_bn")
+theme_override_styles/pressed = ExtResource("8_bp")
+theme_override_styles/hover = ExtResource("8_bh")
+theme_override_styles/focus = ExtResource("8_bf")
+text = "BACK"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play"]
+[connection signal="pressed" from="SettingsButton" to="." method="_open_settings"]
+[connection signal="pressed" from="CreditsButton" to="." method="_open_credits"]
+[connection signal="value_changed" from="SettingsPanel/Center/Panel/Box/SoundRow/SoundSlider" to="." method="_on_sound_changed"]
+[connection signal="toggled" from="SettingsPanel/Center/Panel/Box/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="SettingsPanel/Center/Panel/Box/BackButton" to="." method="_close"]
+[connection signal="pressed" from="CreditsPanel/Center/Panel/Box/BackButton" to="." method="_close"]

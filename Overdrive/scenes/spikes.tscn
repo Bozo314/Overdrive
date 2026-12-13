@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bcfpjah7t3f83"]
+
+[ext_resource type="Script" uid="uid://nv0wx7kdi21y" path="res://scripts/spikes.gd" id="1_5pg7g"]
+
+[node name="Spikes" type="Area2D" unique_id=481313032]
+script = ExtResource("1_5pg7g")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-11, 0, 0, -20, 11, 0)
+
+[node name="Fill" type="Polygon2D" parent="."]
+color = Color(0.2, 0, 0.06, 1)
+polygon = PackedVector2Array(-16, 0, 0, -28, 16, 0)
+
+[node name="Outline" type="Line2D" parent="."]
+points = PackedVector2Array(-16, 0, 0, -28, 16, 0, -16, 0)
+width = 3.0
+default_color = Color(1, 0.2, 0.4, 1)
+joint_mode = 2

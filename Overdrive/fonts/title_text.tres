@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://b3tukstdo2wv4"]
+
+[ext_resource type="FontFile" uid="uid://bu3tg28cl11rt" path="res://fonts/SedgwickAveDisplay-Regular.ttf" id="1_4hv7u"]
+
+[resource]
+font = ExtResource("1_4hv7u")
+font_size = 80
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)

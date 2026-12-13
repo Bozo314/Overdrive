@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/waltz/tree_2.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_cover"]
+size = Vector2(84, 96)
+
+[node name="Cover_tree_2" type="Area2D" groups=["cover"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("Shape_cover")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(0, -121.9)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("1_tex")

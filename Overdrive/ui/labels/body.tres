@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" path="res://fonts/PermanentMarker-Regular.ttf" id="1_font"]
+
+[resource]
+font = ExtResource("1_font")
+font_size = 30
+font_color = Color(1, 1, 1, 1.0)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bm81saao52hp3"]
+
+[ext_resource type="Texture2D" path="res://assets/waltz/poster.png" id="1_tex"]
+
+[node name="Poster" type="Node2D" unique_id=1594896240]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1036408499]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_tex")

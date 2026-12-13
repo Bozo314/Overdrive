@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://drxmecmko8ajc"]
+
+[ext_resource type="Script" uid="uid://c64vkereox5wu" path="res://scripts/flip_w_player.gd" id="1_5f20j"]
+[ext_resource type="PackedScene" path="res://scenes/neon/tile_pink.tscn" id="2_pink"]
+[ext_resource type="PackedScene" path="res://scenes/neon/tile_gold.tscn" id="3_gold"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmgyj"]
+size = Vector2(64, 64)
+
+[node name="FlipBlock" type="AnimatableBody2D" unique_id=1406738645]
+script = ExtResource("1_5f20j")
+mirror_y = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2113162487]
+shape = SubResource("RectangleShape2D_fmgyj")
+
+[node name="ReservedLook" type="Node2D" parent="."]
+
+[node name="Tile1" parent="ReservedLook" instance=ExtResource("2_pink")]
+position = Vector2(-32, -32)
+
+[node name="Tile2" parent="ReservedLook" instance=ExtResource("2_pink")]
+position = Vector2(0, -32)
+
+[node name="Tile3" parent="ReservedLook" instance=ExtResource("2_pink")]
+position = Vector2(-32, 0)
+
+[node name="Tile4" parent="ReservedLook" instance=ExtResource("2_pink")]
+position = Vector2(0, 0)
+
+[node name="LockedLook" type="Node2D" parent="."]
+visible = false
+
+[node name="Tile1" parent="LockedLook" instance=ExtResource("3_gold")]
+position = Vector2(-32, -32)
+
+[node name="Tile2" parent="LockedLook" instance=ExtResource("3_gold")]
+position = Vector2(0, -32)
+
+[node name="Tile3" parent="LockedLook" instance=ExtResource("3_gold")]
+position = Vector2(-32, 0)
+
+[node name="Tile4" parent="LockedLook" instance=ExtResource("3_gold")]
+position = Vector2(0, 0)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-32, -32, 64, 64)
