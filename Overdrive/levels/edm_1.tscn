@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://l5h6o7acalwk"]
 
-[ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="level"]
-[ext_resource type="PackedScene" uid="uid://dfe80jirmls4v" path="res://player/player.tscn" id="player"]
 [ext_resource type="Script" uid="uid://dicxbfg8r2vek" path="res://scripts/camera_2d.gd" id="cam"]
-[ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" uid="uid://bbpqsriliyote" path="res://scenes/fan.tscn" id="fan"]
 [ext_resource type="PackedScene" uid="uid://b1vhnn4qtijrt" path="res://scenes/finish.tscn" id="finish"]
+[ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="level"]
+[ext_resource type="PackedScene" uid="uid://dfe80jirmls4v" path="res://player/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://bcfpjah7t3f83" path="res://scenes/spikes.tscn" id="spike"]
-[ext_resource type="PackedScene" path="res://scenes/neon/tile_teal.tscn" id="t_teal"]
+[ext_resource type="PackedScene" path="res://scenes/neon/tile_blue.tscn" id="t_blue"]
 [ext_resource type="PackedScene" path="res://scenes/neon/tile_teal_dark.tscn" id="t_dark"]
 [ext_resource type="PackedScene" path="res://scenes/neon/tile_purple.tscn" id="t_purple"]
-[ext_resource type="PackedScene" path="res://scenes/neon/tile_blue.tscn" id="t_blue"]
+[ext_resource type="PackedScene" path="res://scenes/neon/tile_teal.tscn" id="t_teal"]
 
 [sub_resource type="RectangleShape2D" id="S_0"]
 size = Vector2(1504, 64)
@@ -33,16 +33,17 @@ size = Vector2(64, 64)
 [sub_resource type="RectangleShape2D" id="S_6"]
 size = Vector2(64, 64)
 
-[node name="EDM1" type="Node2D"]
+[node name="EDM1" type="Node2D" unique_id=1760407346]
 script = ExtResource("level")
 level_id = "edm_1"
 fall_limit = 760.0
 top_limit = 130.0
+volume_freeze = 1.0
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=110059508]
 layer = -10
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=101771278]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -50,1628 +51,1628 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Solid" type="StaticBody2D" parent="."]
+[node name="Solid" type="StaticBody2D" parent="." unique_id=323321525]
 
-[node name="FloorShape1" type="CollisionShape2D" parent="Solid"]
-position = Vector2(752.0, 608.0)
+[node name="FloorShape1" type="CollisionShape2D" parent="Solid" unique_id=1935395269]
+position = Vector2(752, 608)
 shape = SubResource("S_0")
 
-[node name="FloorShape2" type="CollisionShape2D" parent="Solid"]
-position = Vector2(2656.0, 608.0)
+[node name="FloorShape2" type="CollisionShape2D" parent="Solid" unique_id=37793677]
+position = Vector2(2656, 608)
 shape = SubResource("S_1")
 
-[node name="FloorShape3" type="CollisionShape2D" parent="Solid"]
-position = Vector2(4016.0, 608.0)
+[node name="FloorShape3" type="CollisionShape2D" parent="Solid" unique_id=1568334810]
+position = Vector2(4016, 608)
 shape = SubResource("S_2")
 
-[node name="CeilingShape1" type="CollisionShape2D" parent="Solid"]
-position = Vector2(960.0, 288.0)
+[node name="CeilingShape1" type="CollisionShape2D" parent="Solid" unique_id=195960764]
+position = Vector2(960, 288)
 shape = SubResource("S_3")
 
-[node name="CeilingShape2" type="CollisionShape2D" parent="Solid"]
-position = Vector2(3168.0, 288.0)
+[node name="CeilingShape2" type="CollisionShape2D" parent="Solid" unique_id=1972012510]
+position = Vector2(3168, 288)
 shape = SubResource("S_4")
 
-[node name="FloorBlock1" type="CollisionShape2D" parent="Solid"]
-position = Vector2(2400.0, 544.0)
+[node name="FloorBlock1" type="CollisionShape2D" parent="Solid" unique_id=872822774]
+position = Vector2(2400, 544)
 shape = SubResource("S_5")
 
-[node name="CeilingBlock1" type="CollisionShape2D" parent="Solid"]
-position = Vector2(2720.0, 352.0)
+[node name="CeilingBlock1" type="CollisionShape2D" parent="Solid" unique_id=1241347016]
+position = Vector2(2720, 352)
 shape = SubResource("S_6")
 
-[node name="Tiles" type="Node2D" parent="."]
+[node name="Tiles" type="Node2D" parent="." unique_id=1856927729]
 
-[node name="Floor" type="Node2D" parent="Tiles"]
+[node name="Floor" type="Node2D" parent="Tiles" unique_id=376007217]
 
-[node name="Ceiling" type="Node2D" parent="Tiles"]
-
-[node name="Blocks" type="Node2D" parent="Tiles"]
-
-[node name="T0" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T0" parent="Tiles/Floor" unique_id=720454815 instance=ExtResource("t_teal")]
 position = Vector2(0, 576)
 
-[node name="T1" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T1" parent="Tiles/Floor" unique_id=613395858 instance=ExtResource("t_dark")]
 position = Vector2(0, 608)
 
-[node name="T2" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T2" parent="Tiles/Floor" unique_id=2080318041 instance=ExtResource("t_teal")]
 position = Vector2(32, 576)
 
-[node name="T3" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T3" parent="Tiles/Floor" unique_id=472921817 instance=ExtResource("t_dark")]
 position = Vector2(32, 608)
 
-[node name="T4" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T4" parent="Tiles/Floor" unique_id=358742382 instance=ExtResource("t_teal")]
 position = Vector2(64, 576)
 
-[node name="T5" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T5" parent="Tiles/Floor" unique_id=11777995 instance=ExtResource("t_dark")]
 position = Vector2(64, 608)
 
-[node name="T6" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T6" parent="Tiles/Floor" unique_id=1816868126 instance=ExtResource("t_purple")]
 position = Vector2(96, 576)
 
-[node name="T7" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T7" parent="Tiles/Floor" unique_id=1074990282 instance=ExtResource("t_dark")]
 position = Vector2(96, 608)
 
-[node name="T8" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T8" parent="Tiles/Floor" unique_id=1250373203 instance=ExtResource("t_teal")]
 position = Vector2(128, 576)
 
-[node name="T9" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T9" parent="Tiles/Floor" unique_id=1729966215 instance=ExtResource("t_dark")]
 position = Vector2(128, 608)
 
-[node name="T10" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T10" parent="Tiles/Floor" unique_id=1145099908 instance=ExtResource("t_teal")]
 position = Vector2(160, 576)
 
-[node name="T11" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T11" parent="Tiles/Floor" unique_id=1894938348 instance=ExtResource("t_dark")]
 position = Vector2(160, 608)
 
-[node name="T12" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T12" parent="Tiles/Floor" unique_id=1562360206 instance=ExtResource("t_teal")]
 position = Vector2(192, 576)
 
-[node name="T13" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T13" parent="Tiles/Floor" unique_id=1256678335 instance=ExtResource("t_dark")]
 position = Vector2(192, 608)
 
-[node name="T14" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T14" parent="Tiles/Floor" unique_id=1941976569 instance=ExtResource("t_blue")]
 position = Vector2(224, 576)
 
-[node name="T15" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T15" parent="Tiles/Floor" unique_id=1715640430 instance=ExtResource("t_dark")]
 position = Vector2(224, 608)
 
-[node name="T16" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T16" parent="Tiles/Floor" unique_id=826846749 instance=ExtResource("t_teal")]
 position = Vector2(256, 576)
 
-[node name="T17" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T17" parent="Tiles/Floor" unique_id=1661016302 instance=ExtResource("t_dark")]
 position = Vector2(256, 608)
 
-[node name="T18" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T18" parent="Tiles/Floor" unique_id=1673126005 instance=ExtResource("t_teal")]
 position = Vector2(288, 576)
 
-[node name="T19" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T19" parent="Tiles/Floor" unique_id=821357017 instance=ExtResource("t_dark")]
 position = Vector2(288, 608)
 
-[node name="T20" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T20" parent="Tiles/Floor" unique_id=1146911339 instance=ExtResource("t_teal")]
 position = Vector2(320, 576)
 
-[node name="T21" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T21" parent="Tiles/Floor" unique_id=466731889 instance=ExtResource("t_dark")]
 position = Vector2(320, 608)
 
-[node name="T22" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T22" parent="Tiles/Floor" unique_id=1425961328 instance=ExtResource("t_purple")]
 position = Vector2(352, 576)
 
-[node name="T23" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T23" parent="Tiles/Floor" unique_id=1441634116 instance=ExtResource("t_dark")]
 position = Vector2(352, 608)
 
-[node name="T24" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T24" parent="Tiles/Floor" unique_id=1105499969 instance=ExtResource("t_teal")]
 position = Vector2(384, 576)
 
-[node name="T25" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T25" parent="Tiles/Floor" unique_id=1993100790 instance=ExtResource("t_dark")]
 position = Vector2(384, 608)
 
-[node name="T26" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T26" parent="Tiles/Floor" unique_id=292983709 instance=ExtResource("t_teal")]
 position = Vector2(416, 576)
 
-[node name="T27" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T27" parent="Tiles/Floor" unique_id=1638781896 instance=ExtResource("t_dark")]
 position = Vector2(416, 608)
 
-[node name="T28" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T28" parent="Tiles/Floor" unique_id=889684986 instance=ExtResource("t_teal")]
 position = Vector2(448, 576)
 
-[node name="T29" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T29" parent="Tiles/Floor" unique_id=653952090 instance=ExtResource("t_dark")]
 position = Vector2(448, 608)
 
-[node name="T30" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T30" parent="Tiles/Floor" unique_id=754856022 instance=ExtResource("t_blue")]
 position = Vector2(480, 576)
 
-[node name="T31" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T31" parent="Tiles/Floor" unique_id=1602511418 instance=ExtResource("t_dark")]
 position = Vector2(480, 608)
 
-[node name="T32" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T32" parent="Tiles/Floor" unique_id=40890495 instance=ExtResource("t_teal")]
 position = Vector2(512, 576)
 
-[node name="T33" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T33" parent="Tiles/Floor" unique_id=2059987827 instance=ExtResource("t_dark")]
 position = Vector2(512, 608)
 
-[node name="T34" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T34" parent="Tiles/Floor" unique_id=553152475 instance=ExtResource("t_teal")]
 position = Vector2(544, 576)
 
-[node name="T35" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T35" parent="Tiles/Floor" unique_id=373289012 instance=ExtResource("t_dark")]
 position = Vector2(544, 608)
 
-[node name="T36" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T36" parent="Tiles/Floor" unique_id=580587863 instance=ExtResource("t_teal")]
 position = Vector2(576, 576)
 
-[node name="T37" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T37" parent="Tiles/Floor" unique_id=1244115706 instance=ExtResource("t_dark")]
 position = Vector2(576, 608)
 
-[node name="T38" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T38" parent="Tiles/Floor" unique_id=565795314 instance=ExtResource("t_purple")]
 position = Vector2(608, 576)
 
-[node name="T39" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T39" parent="Tiles/Floor" unique_id=1893815048 instance=ExtResource("t_dark")]
 position = Vector2(608, 608)
 
-[node name="T40" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T40" parent="Tiles/Floor" unique_id=622138492 instance=ExtResource("t_teal")]
 position = Vector2(640, 576)
 
-[node name="T41" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T41" parent="Tiles/Floor" unique_id=823906959 instance=ExtResource("t_dark")]
 position = Vector2(640, 608)
 
-[node name="T42" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T42" parent="Tiles/Floor" unique_id=1050079142 instance=ExtResource("t_teal")]
 position = Vector2(672, 576)
 
-[node name="T43" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T43" parent="Tiles/Floor" unique_id=222462204 instance=ExtResource("t_dark")]
 position = Vector2(672, 608)
 
-[node name="T44" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T44" parent="Tiles/Floor" unique_id=1861861014 instance=ExtResource("t_teal")]
 position = Vector2(704, 576)
 
-[node name="T45" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T45" parent="Tiles/Floor" unique_id=847182288 instance=ExtResource("t_dark")]
 position = Vector2(704, 608)
 
-[node name="T46" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T46" parent="Tiles/Floor" unique_id=1673331080 instance=ExtResource("t_blue")]
 position = Vector2(736, 576)
 
-[node name="T47" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T47" parent="Tiles/Floor" unique_id=720461912 instance=ExtResource("t_dark")]
 position = Vector2(736, 608)
 
-[node name="T48" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T48" parent="Tiles/Floor" unique_id=1469060322 instance=ExtResource("t_teal")]
 position = Vector2(768, 576)
 
-[node name="T49" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T49" parent="Tiles/Floor" unique_id=9663116 instance=ExtResource("t_dark")]
 position = Vector2(768, 608)
 
-[node name="T50" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T50" parent="Tiles/Floor" unique_id=495305911 instance=ExtResource("t_teal")]
 position = Vector2(800, 576)
 
-[node name="T51" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T51" parent="Tiles/Floor" unique_id=1669389985 instance=ExtResource("t_dark")]
 position = Vector2(800, 608)
 
-[node name="T52" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T52" parent="Tiles/Floor" unique_id=1020741497 instance=ExtResource("t_teal")]
 position = Vector2(832, 576)
 
-[node name="T53" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T53" parent="Tiles/Floor" unique_id=265233813 instance=ExtResource("t_dark")]
 position = Vector2(832, 608)
 
-[node name="T54" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T54" parent="Tiles/Floor" unique_id=550376026 instance=ExtResource("t_purple")]
 position = Vector2(864, 576)
 
-[node name="T55" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T55" parent="Tiles/Floor" unique_id=1307948343 instance=ExtResource("t_dark")]
 position = Vector2(864, 608)
 
-[node name="T56" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T56" parent="Tiles/Floor" unique_id=1449366113 instance=ExtResource("t_teal")]
 position = Vector2(896, 576)
 
-[node name="T57" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T57" parent="Tiles/Floor" unique_id=816334577 instance=ExtResource("t_dark")]
 position = Vector2(896, 608)
 
-[node name="T58" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T58" parent="Tiles/Floor" unique_id=925104278 instance=ExtResource("t_teal")]
 position = Vector2(928, 576)
 
-[node name="T59" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T59" parent="Tiles/Floor" unique_id=2066960555 instance=ExtResource("t_dark")]
 position = Vector2(928, 608)
 
-[node name="T60" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T60" parent="Tiles/Floor" unique_id=1840380638 instance=ExtResource("t_teal")]
 position = Vector2(960, 576)
 
-[node name="T61" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T61" parent="Tiles/Floor" unique_id=1953196809 instance=ExtResource("t_dark")]
 position = Vector2(960, 608)
 
-[node name="T62" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T62" parent="Tiles/Floor" unique_id=271071585 instance=ExtResource("t_blue")]
 position = Vector2(992, 576)
 
-[node name="T63" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T63" parent="Tiles/Floor" unique_id=1415445357 instance=ExtResource("t_dark")]
 position = Vector2(992, 608)
 
-[node name="T64" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T64" parent="Tiles/Floor" unique_id=627592931 instance=ExtResource("t_teal")]
 position = Vector2(1024, 576)
 
-[node name="T65" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T65" parent="Tiles/Floor" unique_id=1481487830 instance=ExtResource("t_dark")]
 position = Vector2(1024, 608)
 
-[node name="T66" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T66" parent="Tiles/Floor" unique_id=284318807 instance=ExtResource("t_teal")]
 position = Vector2(1056, 576)
 
-[node name="T67" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T67" parent="Tiles/Floor" unique_id=794055052 instance=ExtResource("t_dark")]
 position = Vector2(1056, 608)
 
-[node name="T68" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T68" parent="Tiles/Floor" unique_id=1001510187 instance=ExtResource("t_teal")]
 position = Vector2(1088, 576)
 
-[node name="T69" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T69" parent="Tiles/Floor" unique_id=240684076 instance=ExtResource("t_dark")]
 position = Vector2(1088, 608)
 
-[node name="T70" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T70" parent="Tiles/Floor" unique_id=569679289 instance=ExtResource("t_purple")]
 position = Vector2(1120, 576)
 
-[node name="T71" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T71" parent="Tiles/Floor" unique_id=658493010 instance=ExtResource("t_dark")]
 position = Vector2(1120, 608)
 
-[node name="T72" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T72" parent="Tiles/Floor" unique_id=737145734 instance=ExtResource("t_teal")]
 position = Vector2(1152, 576)
 
-[node name="T73" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T73" parent="Tiles/Floor" unique_id=1172137154 instance=ExtResource("t_dark")]
 position = Vector2(1152, 608)
 
-[node name="T74" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T74" parent="Tiles/Floor" unique_id=685376896 instance=ExtResource("t_teal")]
 position = Vector2(1184, 576)
 
-[node name="T75" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T75" parent="Tiles/Floor" unique_id=572698092 instance=ExtResource("t_dark")]
 position = Vector2(1184, 608)
 
-[node name="T76" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T76" parent="Tiles/Floor" unique_id=1512217119 instance=ExtResource("t_teal")]
 position = Vector2(1216, 576)
 
-[node name="T77" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T77" parent="Tiles/Floor" unique_id=1933754872 instance=ExtResource("t_dark")]
 position = Vector2(1216, 608)
 
-[node name="T78" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T78" parent="Tiles/Floor" unique_id=763322853 instance=ExtResource("t_blue")]
 position = Vector2(1248, 576)
 
-[node name="T79" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T79" parent="Tiles/Floor" unique_id=1867037512 instance=ExtResource("t_dark")]
 position = Vector2(1248, 608)
 
-[node name="T80" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T80" parent="Tiles/Floor" unique_id=379794159 instance=ExtResource("t_teal")]
 position = Vector2(1280, 576)
 
-[node name="T81" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T81" parent="Tiles/Floor" unique_id=2055955520 instance=ExtResource("t_dark")]
 position = Vector2(1280, 608)
 
-[node name="T82" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T82" parent="Tiles/Floor" unique_id=130307135 instance=ExtResource("t_teal")]
 position = Vector2(1312, 576)
 
-[node name="T83" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T83" parent="Tiles/Floor" unique_id=1841628448 instance=ExtResource("t_dark")]
 position = Vector2(1312, 608)
 
-[node name="T84" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T84" parent="Tiles/Floor" unique_id=987866810 instance=ExtResource("t_teal")]
 position = Vector2(1344, 576)
 
-[node name="T85" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T85" parent="Tiles/Floor" unique_id=1590628235 instance=ExtResource("t_dark")]
 position = Vector2(1344, 608)
 
-[node name="T86" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T86" parent="Tiles/Floor" unique_id=637497817 instance=ExtResource("t_purple")]
 position = Vector2(1376, 576)
 
-[node name="T87" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T87" parent="Tiles/Floor" unique_id=809476046 instance=ExtResource("t_dark")]
 position = Vector2(1376, 608)
 
-[node name="T88" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T88" parent="Tiles/Floor" unique_id=1901562779 instance=ExtResource("t_teal")]
 position = Vector2(1408, 576)
 
-[node name="T89" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T89" parent="Tiles/Floor" unique_id=1193533263 instance=ExtResource("t_dark")]
 position = Vector2(1408, 608)
 
-[node name="T90" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T90" parent="Tiles/Floor" unique_id=1587256154 instance=ExtResource("t_teal")]
 position = Vector2(1440, 576)
 
-[node name="T91" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T91" parent="Tiles/Floor" unique_id=1451071918 instance=ExtResource("t_dark")]
 position = Vector2(1440, 608)
 
-[node name="T92" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T92" parent="Tiles/Floor" unique_id=2076462328 instance=ExtResource("t_teal")]
 position = Vector2(1472, 576)
 
-[node name="T93" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T93" parent="Tiles/Floor" unique_id=881499469 instance=ExtResource("t_dark")]
 position = Vector2(1472, 608)
 
-[node name="T94" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T94" parent="Tiles/Floor" unique_id=1895340919 instance=ExtResource("t_teal")]
 position = Vector2(1696, 576)
 
-[node name="T95" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T95" parent="Tiles/Floor" unique_id=1552029048 instance=ExtResource("t_dark")]
 position = Vector2(1696, 608)
 
-[node name="T96" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T96" parent="Tiles/Floor" unique_id=113332950 instance=ExtResource("t_teal")]
 position = Vector2(1728, 576)
 
-[node name="T97" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T97" parent="Tiles/Floor" unique_id=1078144883 instance=ExtResource("t_dark")]
 position = Vector2(1728, 608)
 
-[node name="T98" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T98" parent="Tiles/Floor" unique_id=117955556 instance=ExtResource("t_blue")]
 position = Vector2(1760, 576)
 
-[node name="T99" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T99" parent="Tiles/Floor" unique_id=1069074118 instance=ExtResource("t_dark")]
 position = Vector2(1760, 608)
 
-[node name="T100" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T100" parent="Tiles/Floor" unique_id=2512424 instance=ExtResource("t_teal")]
 position = Vector2(1792, 576)
 
-[node name="T101" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T101" parent="Tiles/Floor" unique_id=1051576672 instance=ExtResource("t_dark")]
 position = Vector2(1792, 608)
 
-[node name="T102" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T102" parent="Tiles/Floor" unique_id=916273225 instance=ExtResource("t_teal")]
 position = Vector2(1824, 576)
 
-[node name="T103" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T103" parent="Tiles/Floor" unique_id=2008578178 instance=ExtResource("t_dark")]
 position = Vector2(1824, 608)
 
-[node name="T104" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T104" parent="Tiles/Floor" unique_id=669977590 instance=ExtResource("t_teal")]
 position = Vector2(1856, 576)
 
-[node name="T105" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T105" parent="Tiles/Floor" unique_id=1151429810 instance=ExtResource("t_dark")]
 position = Vector2(1856, 608)
 
-[node name="T106" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T106" parent="Tiles/Floor" unique_id=997754331 instance=ExtResource("t_purple")]
 position = Vector2(1888, 576)
 
-[node name="T107" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T107" parent="Tiles/Floor" unique_id=1745314457 instance=ExtResource("t_dark")]
 position = Vector2(1888, 608)
 
-[node name="T108" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T108" parent="Tiles/Floor" unique_id=98763759 instance=ExtResource("t_teal")]
 position = Vector2(1920, 576)
 
-[node name="T109" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T109" parent="Tiles/Floor" unique_id=1810134450 instance=ExtResource("t_dark")]
 position = Vector2(1920, 608)
 
-[node name="T110" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T110" parent="Tiles/Floor" unique_id=2040661054 instance=ExtResource("t_teal")]
 position = Vector2(1952, 576)
 
-[node name="T111" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T111" parent="Tiles/Floor" unique_id=402972880 instance=ExtResource("t_dark")]
 position = Vector2(1952, 608)
 
-[node name="T112" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T112" parent="Tiles/Floor" unique_id=1371938435 instance=ExtResource("t_teal")]
 position = Vector2(1984, 576)
 
-[node name="T113" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T113" parent="Tiles/Floor" unique_id=1202110270 instance=ExtResource("t_dark")]
 position = Vector2(1984, 608)
 
-[node name="T114" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T114" parent="Tiles/Floor" unique_id=679703972 instance=ExtResource("t_blue")]
 position = Vector2(2016, 576)
 
-[node name="T115" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T115" parent="Tiles/Floor" unique_id=660563777 instance=ExtResource("t_dark")]
 position = Vector2(2016, 608)
 
-[node name="T116" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T116" parent="Tiles/Floor" unique_id=136993954 instance=ExtResource("t_teal")]
 position = Vector2(2048, 576)
 
-[node name="T117" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T117" parent="Tiles/Floor" unique_id=1997702999 instance=ExtResource("t_dark")]
 position = Vector2(2048, 608)
 
-[node name="T118" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T118" parent="Tiles/Floor" unique_id=1299605820 instance=ExtResource("t_teal")]
 position = Vector2(2080, 576)
 
-[node name="T119" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T119" parent="Tiles/Floor" unique_id=1357112901 instance=ExtResource("t_dark")]
 position = Vector2(2080, 608)
 
-[node name="T120" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T120" parent="Tiles/Floor" unique_id=1579789093 instance=ExtResource("t_teal")]
 position = Vector2(2112, 576)
 
-[node name="T121" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T121" parent="Tiles/Floor" unique_id=17583483 instance=ExtResource("t_dark")]
 position = Vector2(2112, 608)
 
-[node name="T122" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T122" parent="Tiles/Floor" unique_id=221788830 instance=ExtResource("t_purple")]
 position = Vector2(2144, 576)
 
-[node name="T123" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T123" parent="Tiles/Floor" unique_id=814078315 instance=ExtResource("t_dark")]
 position = Vector2(2144, 608)
 
-[node name="T124" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T124" parent="Tiles/Floor" unique_id=998572786 instance=ExtResource("t_teal")]
 position = Vector2(2176, 576)
 
-[node name="T125" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T125" parent="Tiles/Floor" unique_id=115278950 instance=ExtResource("t_dark")]
 position = Vector2(2176, 608)
 
-[node name="T126" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T126" parent="Tiles/Floor" unique_id=1157501010 instance=ExtResource("t_teal")]
 position = Vector2(2208, 576)
 
-[node name="T127" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T127" parent="Tiles/Floor" unique_id=1744717217 instance=ExtResource("t_dark")]
 position = Vector2(2208, 608)
 
-[node name="T128" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T128" parent="Tiles/Floor" unique_id=940109301 instance=ExtResource("t_teal")]
 position = Vector2(2240, 576)
 
-[node name="T129" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T129" parent="Tiles/Floor" unique_id=2074833357 instance=ExtResource("t_dark")]
 position = Vector2(2240, 608)
 
-[node name="T130" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T130" parent="Tiles/Floor" unique_id=268278542 instance=ExtResource("t_blue")]
 position = Vector2(2272, 576)
 
-[node name="T131" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T131" parent="Tiles/Floor" unique_id=1958594989 instance=ExtResource("t_dark")]
 position = Vector2(2272, 608)
 
-[node name="T132" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T132" parent="Tiles/Floor" unique_id=698834178 instance=ExtResource("t_teal")]
 position = Vector2(2304, 576)
 
-[node name="T133" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T133" parent="Tiles/Floor" unique_id=271860366 instance=ExtResource("t_dark")]
 position = Vector2(2304, 608)
 
-[node name="T134" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T134" parent="Tiles/Floor" unique_id=1295872849 instance=ExtResource("t_teal")]
 position = Vector2(2336, 576)
 
-[node name="T135" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T135" parent="Tiles/Floor" unique_id=735177460 instance=ExtResource("t_dark")]
 position = Vector2(2336, 608)
 
-[node name="T136" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T136" parent="Tiles/Floor" unique_id=195132362 instance=ExtResource("t_teal")]
 position = Vector2(2368, 576)
 
-[node name="T137" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T137" parent="Tiles/Floor" unique_id=2139642750 instance=ExtResource("t_dark")]
 position = Vector2(2368, 608)
 
-[node name="T138" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T138" parent="Tiles/Floor" unique_id=1212022292 instance=ExtResource("t_purple")]
 position = Vector2(2400, 576)
 
-[node name="T139" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T139" parent="Tiles/Floor" unique_id=56050435 instance=ExtResource("t_dark")]
 position = Vector2(2400, 608)
 
-[node name="T140" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T140" parent="Tiles/Floor" unique_id=77183547 instance=ExtResource("t_teal")]
 position = Vector2(2432, 576)
 
-[node name="T141" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T141" parent="Tiles/Floor" unique_id=1855006585 instance=ExtResource("t_dark")]
 position = Vector2(2432, 608)
 
-[node name="T142" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T142" parent="Tiles/Floor" unique_id=138653739 instance=ExtResource("t_teal")]
 position = Vector2(2464, 576)
 
-[node name="T143" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T143" parent="Tiles/Floor" unique_id=834539768 instance=ExtResource("t_dark")]
 position = Vector2(2464, 608)
 
-[node name="T144" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T144" parent="Tiles/Floor" unique_id=979698996 instance=ExtResource("t_teal")]
 position = Vector2(2496, 576)
 
-[node name="T145" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T145" parent="Tiles/Floor" unique_id=1412591826 instance=ExtResource("t_dark")]
 position = Vector2(2496, 608)
 
-[node name="T146" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T146" parent="Tiles/Floor" unique_id=1708914818 instance=ExtResource("t_blue")]
 position = Vector2(2528, 576)
 
-[node name="T147" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T147" parent="Tiles/Floor" unique_id=915799252 instance=ExtResource("t_dark")]
 position = Vector2(2528, 608)
 
-[node name="T148" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T148" parent="Tiles/Floor" unique_id=2119701799 instance=ExtResource("t_teal")]
 position = Vector2(2560, 576)
 
-[node name="T149" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T149" parent="Tiles/Floor" unique_id=850610200 instance=ExtResource("t_dark")]
 position = Vector2(2560, 608)
 
-[node name="T150" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T150" parent="Tiles/Floor" unique_id=676368278 instance=ExtResource("t_teal")]
 position = Vector2(2592, 576)
 
-[node name="T151" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T151" parent="Tiles/Floor" unique_id=67733336 instance=ExtResource("t_dark")]
 position = Vector2(2592, 608)
 
-[node name="T152" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T152" parent="Tiles/Floor" unique_id=1678254811 instance=ExtResource("t_teal")]
 position = Vector2(2624, 576)
 
-[node name="T153" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T153" parent="Tiles/Floor" unique_id=2077549728 instance=ExtResource("t_dark")]
 position = Vector2(2624, 608)
 
-[node name="T154" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T154" parent="Tiles/Floor" unique_id=2145669014 instance=ExtResource("t_purple")]
 position = Vector2(2656, 576)
 
-[node name="T155" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T155" parent="Tiles/Floor" unique_id=682146210 instance=ExtResource("t_dark")]
 position = Vector2(2656, 608)
 
-[node name="T156" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T156" parent="Tiles/Floor" unique_id=1976469748 instance=ExtResource("t_teal")]
 position = Vector2(2688, 576)
 
-[node name="T157" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T157" parent="Tiles/Floor" unique_id=1524599714 instance=ExtResource("t_dark")]
 position = Vector2(2688, 608)
 
-[node name="T158" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T158" parent="Tiles/Floor" unique_id=1077366735 instance=ExtResource("t_teal")]
 position = Vector2(2720, 576)
 
-[node name="T159" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T159" parent="Tiles/Floor" unique_id=1223178593 instance=ExtResource("t_dark")]
 position = Vector2(2720, 608)
 
-[node name="T160" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T160" parent="Tiles/Floor" unique_id=1953421371 instance=ExtResource("t_teal")]
 position = Vector2(2752, 576)
 
-[node name="T161" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T161" parent="Tiles/Floor" unique_id=7569329 instance=ExtResource("t_dark")]
 position = Vector2(2752, 608)
 
-[node name="T162" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T162" parent="Tiles/Floor" unique_id=876819551 instance=ExtResource("t_blue")]
 position = Vector2(2784, 576)
 
-[node name="T163" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T163" parent="Tiles/Floor" unique_id=321736285 instance=ExtResource("t_dark")]
 position = Vector2(2784, 608)
 
-[node name="T164" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T164" parent="Tiles/Floor" unique_id=2147267379 instance=ExtResource("t_teal")]
 position = Vector2(2816, 576)
 
-[node name="T165" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T165" parent="Tiles/Floor" unique_id=31503425 instance=ExtResource("t_dark")]
 position = Vector2(2816, 608)
 
-[node name="T166" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T166" parent="Tiles/Floor" unique_id=1267384301 instance=ExtResource("t_teal")]
 position = Vector2(2848, 576)
 
-[node name="T167" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T167" parent="Tiles/Floor" unique_id=1427771452 instance=ExtResource("t_dark")]
 position = Vector2(2848, 608)
 
-[node name="T168" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T168" parent="Tiles/Floor" unique_id=721409302 instance=ExtResource("t_teal")]
 position = Vector2(2880, 576)
 
-[node name="T169" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T169" parent="Tiles/Floor" unique_id=1231725786 instance=ExtResource("t_dark")]
 position = Vector2(2880, 608)
 
-[node name="T170" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T170" parent="Tiles/Floor" unique_id=475486737 instance=ExtResource("t_purple")]
 position = Vector2(2912, 576)
 
-[node name="T171" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T171" parent="Tiles/Floor" unique_id=711057076 instance=ExtResource("t_dark")]
 position = Vector2(2912, 608)
 
-[node name="T172" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T172" parent="Tiles/Floor" unique_id=857429349 instance=ExtResource("t_teal")]
 position = Vector2(2944, 576)
 
-[node name="T173" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T173" parent="Tiles/Floor" unique_id=1801520080 instance=ExtResource("t_dark")]
 position = Vector2(2944, 608)
 
-[node name="T174" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T174" parent="Tiles/Floor" unique_id=1467396223 instance=ExtResource("t_teal")]
 position = Vector2(2976, 576)
 
-[node name="T175" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T175" parent="Tiles/Floor" unique_id=1154300662 instance=ExtResource("t_dark")]
 position = Vector2(2976, 608)
 
-[node name="T176" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T176" parent="Tiles/Floor" unique_id=1114004386 instance=ExtResource("t_teal")]
 position = Vector2(3008, 576)
 
-[node name="T177" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T177" parent="Tiles/Floor" unique_id=2043380583 instance=ExtResource("t_dark")]
 position = Vector2(3008, 608)
 
-[node name="T178" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T178" parent="Tiles/Floor" unique_id=1391339965 instance=ExtResource("t_blue")]
 position = Vector2(3040, 576)
 
-[node name="T179" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T179" parent="Tiles/Floor" unique_id=1254959656 instance=ExtResource("t_dark")]
 position = Vector2(3040, 608)
 
-[node name="T180" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T180" parent="Tiles/Floor" unique_id=837890549 instance=ExtResource("t_teal")]
 position = Vector2(3072, 576)
 
-[node name="T181" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T181" parent="Tiles/Floor" unique_id=1942962860 instance=ExtResource("t_dark")]
 position = Vector2(3072, 608)
 
-[node name="T182" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T182" parent="Tiles/Floor" unique_id=1206303215 instance=ExtResource("t_teal")]
 position = Vector2(3104, 576)
 
-[node name="T183" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T183" parent="Tiles/Floor" unique_id=902799521 instance=ExtResource("t_dark")]
 position = Vector2(3104, 608)
 
-[node name="T184" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T184" parent="Tiles/Floor" unique_id=1740889772 instance=ExtResource("t_teal")]
 position = Vector2(3136, 576)
 
-[node name="T185" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T185" parent="Tiles/Floor" unique_id=1092001207 instance=ExtResource("t_dark")]
 position = Vector2(3136, 608)
 
-[node name="T186" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T186" parent="Tiles/Floor" unique_id=339609953 instance=ExtResource("t_purple")]
 position = Vector2(3168, 576)
 
-[node name="T187" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T187" parent="Tiles/Floor" unique_id=852640440 instance=ExtResource("t_dark")]
 position = Vector2(3168, 608)
 
-[node name="T188" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T188" parent="Tiles/Floor" unique_id=1233097137 instance=ExtResource("t_teal")]
 position = Vector2(3200, 576)
 
-[node name="T189" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T189" parent="Tiles/Floor" unique_id=1412816107 instance=ExtResource("t_dark")]
 position = Vector2(3200, 608)
 
-[node name="T190" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T190" parent="Tiles/Floor" unique_id=428090763 instance=ExtResource("t_teal")]
 position = Vector2(3232, 576)
 
-[node name="T191" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T191" parent="Tiles/Floor" unique_id=2030036879 instance=ExtResource("t_dark")]
 position = Vector2(3232, 608)
 
-[node name="T192" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T192" parent="Tiles/Floor" unique_id=39301704 instance=ExtResource("t_teal")]
 position = Vector2(3264, 576)
 
-[node name="T193" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T193" parent="Tiles/Floor" unique_id=732810622 instance=ExtResource("t_dark")]
 position = Vector2(3264, 608)
 
-[node name="T194" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T194" parent="Tiles/Floor" unique_id=497541413 instance=ExtResource("t_blue")]
 position = Vector2(3296, 576)
 
-[node name="T195" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T195" parent="Tiles/Floor" unique_id=1331032439 instance=ExtResource("t_dark")]
 position = Vector2(3296, 608)
 
-[node name="T196" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T196" parent="Tiles/Floor" unique_id=1950611732 instance=ExtResource("t_teal")]
 position = Vector2(3328, 576)
 
-[node name="T197" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T197" parent="Tiles/Floor" unique_id=1469827269 instance=ExtResource("t_dark")]
 position = Vector2(3328, 608)
 
-[node name="T198" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T198" parent="Tiles/Floor" unique_id=320072049 instance=ExtResource("t_teal")]
 position = Vector2(3360, 576)
 
-[node name="T199" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T199" parent="Tiles/Floor" unique_id=712692741 instance=ExtResource("t_dark")]
 position = Vector2(3360, 608)
 
-[node name="T200" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T200" parent="Tiles/Floor" unique_id=1659870610 instance=ExtResource("t_teal")]
 position = Vector2(3392, 576)
 
-[node name="T201" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T201" parent="Tiles/Floor" unique_id=1986657452 instance=ExtResource("t_dark")]
 position = Vector2(3392, 608)
 
-[node name="T202" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T202" parent="Tiles/Floor" unique_id=342295970 instance=ExtResource("t_purple")]
 position = Vector2(3424, 576)
 
-[node name="T203" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T203" parent="Tiles/Floor" unique_id=290584360 instance=ExtResource("t_dark")]
 position = Vector2(3424, 608)
 
-[node name="T204" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T204" parent="Tiles/Floor" unique_id=1469855802 instance=ExtResource("t_teal")]
 position = Vector2(3456, 576)
 
-[node name="T205" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T205" parent="Tiles/Floor" unique_id=1423763188 instance=ExtResource("t_dark")]
 position = Vector2(3456, 608)
 
-[node name="T206" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T206" parent="Tiles/Floor" unique_id=260416787 instance=ExtResource("t_teal")]
 position = Vector2(3488, 576)
 
-[node name="T207" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T207" parent="Tiles/Floor" unique_id=918546085 instance=ExtResource("t_dark")]
 position = Vector2(3488, 608)
 
-[node name="T208" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T208" parent="Tiles/Floor" unique_id=1079070207 instance=ExtResource("t_teal")]
 position = Vector2(3520, 576)
 
-[node name="T209" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T209" parent="Tiles/Floor" unique_id=104346575 instance=ExtResource("t_dark")]
 position = Vector2(3520, 608)
 
-[node name="T210" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T210" parent="Tiles/Floor" unique_id=1762411939 instance=ExtResource("t_blue")]
 position = Vector2(3552, 576)
 
-[node name="T211" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T211" parent="Tiles/Floor" unique_id=217215178 instance=ExtResource("t_dark")]
 position = Vector2(3552, 608)
 
-[node name="T212" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T212" parent="Tiles/Floor" unique_id=1734877259 instance=ExtResource("t_teal")]
 position = Vector2(3584, 576)
 
-[node name="T213" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T213" parent="Tiles/Floor" unique_id=1835474752 instance=ExtResource("t_dark")]
 position = Vector2(3584, 608)
 
-[node name="T214" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T214" parent="Tiles/Floor" unique_id=1258932427 instance=ExtResource("t_blue")]
 position = Vector2(3808, 576)
 
-[node name="T215" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T215" parent="Tiles/Floor" unique_id=1529996768 instance=ExtResource("t_dark")]
 position = Vector2(3808, 608)
 
-[node name="T216" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T216" parent="Tiles/Floor" unique_id=183748522 instance=ExtResource("t_teal")]
 position = Vector2(3840, 576)
 
-[node name="T217" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T217" parent="Tiles/Floor" unique_id=1585817297 instance=ExtResource("t_dark")]
 position = Vector2(3840, 608)
 
-[node name="T218" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T218" parent="Tiles/Floor" unique_id=53683073 instance=ExtResource("t_teal")]
 position = Vector2(3872, 576)
 
-[node name="T219" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T219" parent="Tiles/Floor" unique_id=949868745 instance=ExtResource("t_dark")]
 position = Vector2(3872, 608)
 
-[node name="T220" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T220" parent="Tiles/Floor" unique_id=1115032790 instance=ExtResource("t_teal")]
 position = Vector2(3904, 576)
 
-[node name="T221" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T221" parent="Tiles/Floor" unique_id=166785771 instance=ExtResource("t_dark")]
 position = Vector2(3904, 608)
 
-[node name="T222" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T222" parent="Tiles/Floor" unique_id=722093845 instance=ExtResource("t_purple")]
 position = Vector2(3936, 576)
 
-[node name="T223" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T223" parent="Tiles/Floor" unique_id=78428697 instance=ExtResource("t_dark")]
 position = Vector2(3936, 608)
 
-[node name="T224" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T224" parent="Tiles/Floor" unique_id=754952627 instance=ExtResource("t_teal")]
 position = Vector2(3968, 576)
 
-[node name="T225" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T225" parent="Tiles/Floor" unique_id=1704254441 instance=ExtResource("t_dark")]
 position = Vector2(3968, 608)
 
-[node name="T226" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T226" parent="Tiles/Floor" unique_id=71606276 instance=ExtResource("t_teal")]
 position = Vector2(4000, 576)
 
-[node name="T227" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T227" parent="Tiles/Floor" unique_id=1878599327 instance=ExtResource("t_dark")]
 position = Vector2(4000, 608)
 
-[node name="T228" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T228" parent="Tiles/Floor" unique_id=917146776 instance=ExtResource("t_teal")]
 position = Vector2(4032, 576)
 
-[node name="T229" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T229" parent="Tiles/Floor" unique_id=890327087 instance=ExtResource("t_dark")]
 position = Vector2(4032, 608)
 
-[node name="T230" parent="Tiles/Floor" instance=ExtResource("t_blue")]
+[node name="T230" parent="Tiles/Floor" unique_id=146336609 instance=ExtResource("t_blue")]
 position = Vector2(4064, 576)
 
-[node name="T231" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T231" parent="Tiles/Floor" unique_id=686528801 instance=ExtResource("t_dark")]
 position = Vector2(4064, 608)
 
-[node name="T232" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T232" parent="Tiles/Floor" unique_id=1888795376 instance=ExtResource("t_teal")]
 position = Vector2(4096, 576)
 
-[node name="T233" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T233" parent="Tiles/Floor" unique_id=2107635200 instance=ExtResource("t_dark")]
 position = Vector2(4096, 608)
 
-[node name="T234" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T234" parent="Tiles/Floor" unique_id=570241580 instance=ExtResource("t_teal")]
 position = Vector2(4128, 576)
 
-[node name="T235" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T235" parent="Tiles/Floor" unique_id=1578338106 instance=ExtResource("t_dark")]
 position = Vector2(4128, 608)
 
-[node name="T236" parent="Tiles/Floor" instance=ExtResource("t_teal")]
+[node name="T236" parent="Tiles/Floor" unique_id=991019325 instance=ExtResource("t_teal")]
 position = Vector2(4160, 576)
 
-[node name="T237" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T237" parent="Tiles/Floor" unique_id=464981975 instance=ExtResource("t_dark")]
 position = Vector2(4160, 608)
 
-[node name="T238" parent="Tiles/Floor" instance=ExtResource("t_purple")]
+[node name="T238" parent="Tiles/Floor" unique_id=535781782 instance=ExtResource("t_purple")]
 position = Vector2(4192, 576)
 
-[node name="T239" parent="Tiles/Floor" instance=ExtResource("t_dark")]
+[node name="T239" parent="Tiles/Floor" unique_id=236433568 instance=ExtResource("t_dark")]
 position = Vector2(4192, 608)
 
-[node name="T240" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="Ceiling" type="Node2D" parent="Tiles" unique_id=806274179]
+
+[node name="T240" parent="Tiles/Ceiling" unique_id=1761366353 instance=ExtResource("t_teal")]
 position = Vector2(0, 288)
 
-[node name="T241" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T241" parent="Tiles/Ceiling" unique_id=1450386735 instance=ExtResource("t_dark")]
 position = Vector2(0, 256)
 
-[node name="T242" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T242" parent="Tiles/Ceiling" unique_id=1333605005 instance=ExtResource("t_teal")]
 position = Vector2(32, 288)
 
-[node name="T243" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T243" parent="Tiles/Ceiling" unique_id=712739878 instance=ExtResource("t_dark")]
 position = Vector2(32, 256)
 
-[node name="T244" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T244" parent="Tiles/Ceiling" unique_id=678136726 instance=ExtResource("t_teal")]
 position = Vector2(64, 288)
 
-[node name="T245" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T245" parent="Tiles/Ceiling" unique_id=845911506 instance=ExtResource("t_dark")]
 position = Vector2(64, 256)
 
-[node name="T246" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T246" parent="Tiles/Ceiling" unique_id=438807751 instance=ExtResource("t_purple")]
 position = Vector2(96, 288)
 
-[node name="T247" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T247" parent="Tiles/Ceiling" unique_id=1395795374 instance=ExtResource("t_dark")]
 position = Vector2(96, 256)
 
-[node name="T248" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T248" parent="Tiles/Ceiling" unique_id=1131302701 instance=ExtResource("t_teal")]
 position = Vector2(128, 288)
 
-[node name="T249" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T249" parent="Tiles/Ceiling" unique_id=1885445472 instance=ExtResource("t_dark")]
 position = Vector2(128, 256)
 
-[node name="T250" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T250" parent="Tiles/Ceiling" unique_id=62533154 instance=ExtResource("t_teal")]
 position = Vector2(160, 288)
 
-[node name="T251" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T251" parent="Tiles/Ceiling" unique_id=715924805 instance=ExtResource("t_dark")]
 position = Vector2(160, 256)
 
-[node name="T252" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T252" parent="Tiles/Ceiling" unique_id=1716108168 instance=ExtResource("t_teal")]
 position = Vector2(192, 288)
 
-[node name="T253" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T253" parent="Tiles/Ceiling" unique_id=1854895587 instance=ExtResource("t_dark")]
 position = Vector2(192, 256)
 
-[node name="T254" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T254" parent="Tiles/Ceiling" unique_id=2061466258 instance=ExtResource("t_blue")]
 position = Vector2(224, 288)
 
-[node name="T255" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T255" parent="Tiles/Ceiling" unique_id=660908255 instance=ExtResource("t_dark")]
 position = Vector2(224, 256)
 
-[node name="T256" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T256" parent="Tiles/Ceiling" unique_id=1847632258 instance=ExtResource("t_teal")]
 position = Vector2(256, 288)
 
-[node name="T257" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T257" parent="Tiles/Ceiling" unique_id=1350694676 instance=ExtResource("t_dark")]
 position = Vector2(256, 256)
 
-[node name="T258" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T258" parent="Tiles/Ceiling" unique_id=254883579 instance=ExtResource("t_teal")]
 position = Vector2(288, 288)
 
-[node name="T259" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T259" parent="Tiles/Ceiling" unique_id=1379072222 instance=ExtResource("t_dark")]
 position = Vector2(288, 256)
 
-[node name="T260" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T260" parent="Tiles/Ceiling" unique_id=1000848946 instance=ExtResource("t_teal")]
 position = Vector2(320, 288)
 
-[node name="T261" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T261" parent="Tiles/Ceiling" unique_id=864189238 instance=ExtResource("t_dark")]
 position = Vector2(320, 256)
 
-[node name="T262" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T262" parent="Tiles/Ceiling" unique_id=1528697514 instance=ExtResource("t_purple")]
 position = Vector2(352, 288)
 
-[node name="T263" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T263" parent="Tiles/Ceiling" unique_id=1405582563 instance=ExtResource("t_dark")]
 position = Vector2(352, 256)
 
-[node name="T264" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T264" parent="Tiles/Ceiling" unique_id=90461035 instance=ExtResource("t_teal")]
 position = Vector2(384, 288)
 
-[node name="T265" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T265" parent="Tiles/Ceiling" unique_id=581079636 instance=ExtResource("t_dark")]
 position = Vector2(384, 256)
 
-[node name="T266" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T266" parent="Tiles/Ceiling" unique_id=1907084001 instance=ExtResource("t_teal")]
 position = Vector2(416, 288)
 
-[node name="T267" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T267" parent="Tiles/Ceiling" unique_id=2101051205 instance=ExtResource("t_dark")]
 position = Vector2(416, 256)
 
-[node name="T268" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T268" parent="Tiles/Ceiling" unique_id=2112863876 instance=ExtResource("t_teal")]
 position = Vector2(448, 288)
 
-[node name="T269" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T269" parent="Tiles/Ceiling" unique_id=964295708 instance=ExtResource("t_dark")]
 position = Vector2(448, 256)
 
-[node name="T270" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T270" parent="Tiles/Ceiling" unique_id=1143583664 instance=ExtResource("t_blue")]
 position = Vector2(480, 288)
 
-[node name="T271" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T271" parent="Tiles/Ceiling" unique_id=282253411 instance=ExtResource("t_dark")]
 position = Vector2(480, 256)
 
-[node name="T272" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T272" parent="Tiles/Ceiling" unique_id=2087954627 instance=ExtResource("t_teal")]
 position = Vector2(512, 288)
 
-[node name="T273" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T273" parent="Tiles/Ceiling" unique_id=507398377 instance=ExtResource("t_dark")]
 position = Vector2(512, 256)
 
-[node name="T274" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T274" parent="Tiles/Ceiling" unique_id=1197907386 instance=ExtResource("t_teal")]
 position = Vector2(544, 288)
 
-[node name="T275" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T275" parent="Tiles/Ceiling" unique_id=610515119 instance=ExtResource("t_dark")]
 position = Vector2(544, 256)
 
-[node name="T276" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T276" parent="Tiles/Ceiling" unique_id=1113583975 instance=ExtResource("t_teal")]
 position = Vector2(576, 288)
 
-[node name="T277" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T277" parent="Tiles/Ceiling" unique_id=1986077919 instance=ExtResource("t_dark")]
 position = Vector2(576, 256)
 
-[node name="T278" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T278" parent="Tiles/Ceiling" unique_id=280497819 instance=ExtResource("t_purple")]
 position = Vector2(608, 288)
 
-[node name="T279" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T279" parent="Tiles/Ceiling" unique_id=1530041815 instance=ExtResource("t_dark")]
 position = Vector2(608, 256)
 
-[node name="T280" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T280" parent="Tiles/Ceiling" unique_id=775557269 instance=ExtResource("t_teal")]
 position = Vector2(640, 288)
 
-[node name="T281" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T281" parent="Tiles/Ceiling" unique_id=987641944 instance=ExtResource("t_dark")]
 position = Vector2(640, 256)
 
-[node name="T282" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T282" parent="Tiles/Ceiling" unique_id=250309861 instance=ExtResource("t_teal")]
 position = Vector2(672, 288)
 
-[node name="T283" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T283" parent="Tiles/Ceiling" unique_id=1549904457 instance=ExtResource("t_dark")]
 position = Vector2(672, 256)
 
-[node name="T284" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T284" parent="Tiles/Ceiling" unique_id=564292378 instance=ExtResource("t_teal")]
 position = Vector2(704, 288)
 
-[node name="T285" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T285" parent="Tiles/Ceiling" unique_id=907334341 instance=ExtResource("t_dark")]
 position = Vector2(704, 256)
 
-[node name="T286" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T286" parent="Tiles/Ceiling" unique_id=1848524343 instance=ExtResource("t_blue")]
 position = Vector2(736, 288)
 
-[node name="T287" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T287" parent="Tiles/Ceiling" unique_id=1028771373 instance=ExtResource("t_dark")]
 position = Vector2(736, 256)
 
-[node name="T288" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T288" parent="Tiles/Ceiling" unique_id=732360502 instance=ExtResource("t_teal")]
 position = Vector2(768, 288)
 
-[node name="T289" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T289" parent="Tiles/Ceiling" unique_id=1551632027 instance=ExtResource("t_dark")]
 position = Vector2(768, 256)
 
-[node name="T290" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T290" parent="Tiles/Ceiling" unique_id=2007029277 instance=ExtResource("t_teal")]
 position = Vector2(800, 288)
 
-[node name="T291" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T291" parent="Tiles/Ceiling" unique_id=1676258590 instance=ExtResource("t_dark")]
 position = Vector2(800, 256)
 
-[node name="T292" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T292" parent="Tiles/Ceiling" unique_id=1794350709 instance=ExtResource("t_teal")]
 position = Vector2(832, 288)
 
-[node name="T293" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T293" parent="Tiles/Ceiling" unique_id=423734132 instance=ExtResource("t_dark")]
 position = Vector2(832, 256)
 
-[node name="T294" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T294" parent="Tiles/Ceiling" unique_id=1759612091 instance=ExtResource("t_purple")]
 position = Vector2(864, 288)
 
-[node name="T295" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T295" parent="Tiles/Ceiling" unique_id=508415373 instance=ExtResource("t_dark")]
 position = Vector2(864, 256)
 
-[node name="T296" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T296" parent="Tiles/Ceiling" unique_id=510407915 instance=ExtResource("t_teal")]
 position = Vector2(896, 288)
 
-[node name="T297" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T297" parent="Tiles/Ceiling" unique_id=265530029 instance=ExtResource("t_dark")]
 position = Vector2(896, 256)
 
-[node name="T298" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T298" parent="Tiles/Ceiling" unique_id=1017987160 instance=ExtResource("t_teal")]
 position = Vector2(928, 288)
 
-[node name="T299" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T299" parent="Tiles/Ceiling" unique_id=686886723 instance=ExtResource("t_dark")]
 position = Vector2(928, 256)
 
-[node name="T300" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T300" parent="Tiles/Ceiling" unique_id=737162359 instance=ExtResource("t_teal")]
 position = Vector2(960, 288)
 
-[node name="T301" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T301" parent="Tiles/Ceiling" unique_id=1575806594 instance=ExtResource("t_dark")]
 position = Vector2(960, 256)
 
-[node name="T302" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T302" parent="Tiles/Ceiling" unique_id=133448738 instance=ExtResource("t_blue")]
 position = Vector2(992, 288)
 
-[node name="T303" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T303" parent="Tiles/Ceiling" unique_id=1541671196 instance=ExtResource("t_dark")]
 position = Vector2(992, 256)
 
-[node name="T304" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T304" parent="Tiles/Ceiling" unique_id=269143623 instance=ExtResource("t_teal")]
 position = Vector2(1024, 288)
 
-[node name="T305" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T305" parent="Tiles/Ceiling" unique_id=2027805217 instance=ExtResource("t_dark")]
 position = Vector2(1024, 256)
 
-[node name="T306" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T306" parent="Tiles/Ceiling" unique_id=394057009 instance=ExtResource("t_teal")]
 position = Vector2(1056, 288)
 
-[node name="T307" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T307" parent="Tiles/Ceiling" unique_id=627208510 instance=ExtResource("t_dark")]
 position = Vector2(1056, 256)
 
-[node name="T308" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T308" parent="Tiles/Ceiling" unique_id=1428379909 instance=ExtResource("t_teal")]
 position = Vector2(1088, 288)
 
-[node name="T309" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T309" parent="Tiles/Ceiling" unique_id=1277889678 instance=ExtResource("t_dark")]
 position = Vector2(1088, 256)
 
-[node name="T310" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T310" parent="Tiles/Ceiling" unique_id=1267649146 instance=ExtResource("t_purple")]
 position = Vector2(1120, 288)
 
-[node name="T311" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T311" parent="Tiles/Ceiling" unique_id=436761050 instance=ExtResource("t_dark")]
 position = Vector2(1120, 256)
 
-[node name="T312" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T312" parent="Tiles/Ceiling" unique_id=759537045 instance=ExtResource("t_teal")]
 position = Vector2(1152, 288)
 
-[node name="T313" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T313" parent="Tiles/Ceiling" unique_id=1959058937 instance=ExtResource("t_dark")]
 position = Vector2(1152, 256)
 
-[node name="T314" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T314" parent="Tiles/Ceiling" unique_id=2009268339 instance=ExtResource("t_teal")]
 position = Vector2(1184, 288)
 
-[node name="T315" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T315" parent="Tiles/Ceiling" unique_id=1287101981 instance=ExtResource("t_dark")]
 position = Vector2(1184, 256)
 
-[node name="T316" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T316" parent="Tiles/Ceiling" unique_id=733747128 instance=ExtResource("t_teal")]
 position = Vector2(1216, 288)
 
-[node name="T317" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T317" parent="Tiles/Ceiling" unique_id=1158625051 instance=ExtResource("t_dark")]
 position = Vector2(1216, 256)
 
-[node name="T318" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T318" parent="Tiles/Ceiling" unique_id=1229161325 instance=ExtResource("t_blue")]
 position = Vector2(1248, 288)
 
-[node name="T319" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T319" parent="Tiles/Ceiling" unique_id=2036567561 instance=ExtResource("t_dark")]
 position = Vector2(1248, 256)
 
-[node name="T320" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T320" parent="Tiles/Ceiling" unique_id=1810189460 instance=ExtResource("t_teal")]
 position = Vector2(1280, 288)
 
-[node name="T321" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T321" parent="Tiles/Ceiling" unique_id=1266174286 instance=ExtResource("t_dark")]
 position = Vector2(1280, 256)
 
-[node name="T322" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T322" parent="Tiles/Ceiling" unique_id=1931912658 instance=ExtResource("t_teal")]
 position = Vector2(1312, 288)
 
-[node name="T323" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T323" parent="Tiles/Ceiling" unique_id=356340981 instance=ExtResource("t_dark")]
 position = Vector2(1312, 256)
 
-[node name="T324" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T324" parent="Tiles/Ceiling" unique_id=1007289530 instance=ExtResource("t_teal")]
 position = Vector2(1344, 288)
 
-[node name="T325" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T325" parent="Tiles/Ceiling" unique_id=284363257 instance=ExtResource("t_dark")]
 position = Vector2(1344, 256)
 
-[node name="T326" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T326" parent="Tiles/Ceiling" unique_id=983656784 instance=ExtResource("t_purple")]
 position = Vector2(1376, 288)
 
-[node name="T327" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T327" parent="Tiles/Ceiling" unique_id=615501795 instance=ExtResource("t_dark")]
 position = Vector2(1376, 256)
 
-[node name="T328" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T328" parent="Tiles/Ceiling" unique_id=631924266 instance=ExtResource("t_teal")]
 position = Vector2(1408, 288)
 
-[node name="T329" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T329" parent="Tiles/Ceiling" unique_id=5073442 instance=ExtResource("t_dark")]
 position = Vector2(1408, 256)
 
-[node name="T330" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T330" parent="Tiles/Ceiling" unique_id=400832937 instance=ExtResource("t_teal")]
 position = Vector2(1440, 288)
 
-[node name="T331" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T331" parent="Tiles/Ceiling" unique_id=775884656 instance=ExtResource("t_dark")]
 position = Vector2(1440, 256)
 
-[node name="T332" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T332" parent="Tiles/Ceiling" unique_id=896029202 instance=ExtResource("t_teal")]
 position = Vector2(1472, 288)
 
-[node name="T333" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T333" parent="Tiles/Ceiling" unique_id=277558252 instance=ExtResource("t_dark")]
 position = Vector2(1472, 256)
 
-[node name="T334" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T334" parent="Tiles/Ceiling" unique_id=1780038689 instance=ExtResource("t_blue")]
 position = Vector2(1504, 288)
 
-[node name="T335" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T335" parent="Tiles/Ceiling" unique_id=1436383993 instance=ExtResource("t_dark")]
 position = Vector2(1504, 256)
 
-[node name="T336" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T336" parent="Tiles/Ceiling" unique_id=903030390 instance=ExtResource("t_teal")]
 position = Vector2(1536, 288)
 
-[node name="T337" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T337" parent="Tiles/Ceiling" unique_id=808624916 instance=ExtResource("t_dark")]
 position = Vector2(1536, 256)
 
-[node name="T338" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T338" parent="Tiles/Ceiling" unique_id=611487982 instance=ExtResource("t_teal")]
 position = Vector2(1568, 288)
 
-[node name="T339" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T339" parent="Tiles/Ceiling" unique_id=956253244 instance=ExtResource("t_dark")]
 position = Vector2(1568, 256)
 
-[node name="T340" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T340" parent="Tiles/Ceiling" unique_id=903449893 instance=ExtResource("t_teal")]
 position = Vector2(1600, 288)
 
-[node name="T341" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T341" parent="Tiles/Ceiling" unique_id=15049379 instance=ExtResource("t_dark")]
 position = Vector2(1600, 256)
 
-[node name="T342" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T342" parent="Tiles/Ceiling" unique_id=1231461362 instance=ExtResource("t_purple")]
 position = Vector2(1632, 288)
 
-[node name="T343" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T343" parent="Tiles/Ceiling" unique_id=2098891006 instance=ExtResource("t_dark")]
 position = Vector2(1632, 256)
 
-[node name="T344" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T344" parent="Tiles/Ceiling" unique_id=1142998910 instance=ExtResource("t_teal")]
 position = Vector2(1664, 288)
 
-[node name="T345" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T345" parent="Tiles/Ceiling" unique_id=2146073790 instance=ExtResource("t_dark")]
 position = Vector2(1664, 256)
 
-[node name="T346" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T346" parent="Tiles/Ceiling" unique_id=966399898 instance=ExtResource("t_teal")]
 position = Vector2(1696, 288)
 
-[node name="T347" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T347" parent="Tiles/Ceiling" unique_id=720366104 instance=ExtResource("t_dark")]
 position = Vector2(1696, 256)
 
-[node name="T348" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T348" parent="Tiles/Ceiling" unique_id=1462480495 instance=ExtResource("t_teal")]
 position = Vector2(1728, 288)
 
-[node name="T349" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T349" parent="Tiles/Ceiling" unique_id=28533530 instance=ExtResource("t_dark")]
 position = Vector2(1728, 256)
 
-[node name="T350" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T350" parent="Tiles/Ceiling" unique_id=644816300 instance=ExtResource("t_blue")]
 position = Vector2(1760, 288)
 
-[node name="T351" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T351" parent="Tiles/Ceiling" unique_id=1954196115 instance=ExtResource("t_dark")]
 position = Vector2(1760, 256)
 
-[node name="T352" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T352" parent="Tiles/Ceiling" unique_id=575905046 instance=ExtResource("t_teal")]
 position = Vector2(1792, 288)
 
-[node name="T353" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T353" parent="Tiles/Ceiling" unique_id=1790023919 instance=ExtResource("t_dark")]
 position = Vector2(1792, 256)
 
-[node name="T354" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T354" parent="Tiles/Ceiling" unique_id=961286586 instance=ExtResource("t_teal")]
 position = Vector2(1824, 288)
 
-[node name="T355" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T355" parent="Tiles/Ceiling" unique_id=248257409 instance=ExtResource("t_dark")]
 position = Vector2(1824, 256)
 
-[node name="T356" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T356" parent="Tiles/Ceiling" unique_id=74362571 instance=ExtResource("t_teal")]
 position = Vector2(1856, 288)
 
-[node name="T357" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T357" parent="Tiles/Ceiling" unique_id=1997392071 instance=ExtResource("t_dark")]
 position = Vector2(1856, 256)
 
-[node name="T358" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T358" parent="Tiles/Ceiling" unique_id=734668014 instance=ExtResource("t_purple")]
 position = Vector2(1888, 288)
 
-[node name="T359" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T359" parent="Tiles/Ceiling" unique_id=1102182294 instance=ExtResource("t_dark")]
 position = Vector2(1888, 256)
 
-[node name="T360" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T360" parent="Tiles/Ceiling" unique_id=62462320 instance=ExtResource("t_teal")]
 position = Vector2(2112, 288)
 
-[node name="T361" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T361" parent="Tiles/Ceiling" unique_id=720333427 instance=ExtResource("t_dark")]
 position = Vector2(2112, 256)
 
-[node name="T362" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T362" parent="Tiles/Ceiling" unique_id=1807406599 instance=ExtResource("t_purple")]
 position = Vector2(2144, 288)
 
-[node name="T363" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T363" parent="Tiles/Ceiling" unique_id=346547518 instance=ExtResource("t_dark")]
 position = Vector2(2144, 256)
 
-[node name="T364" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T364" parent="Tiles/Ceiling" unique_id=2136936717 instance=ExtResource("t_teal")]
 position = Vector2(2176, 288)
 
-[node name="T365" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T365" parent="Tiles/Ceiling" unique_id=1448438217 instance=ExtResource("t_dark")]
 position = Vector2(2176, 256)
 
-[node name="T366" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T366" parent="Tiles/Ceiling" unique_id=1357033685 instance=ExtResource("t_teal")]
 position = Vector2(2208, 288)
 
-[node name="T367" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T367" parent="Tiles/Ceiling" unique_id=7756588 instance=ExtResource("t_dark")]
 position = Vector2(2208, 256)
 
-[node name="T368" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T368" parent="Tiles/Ceiling" unique_id=1973441021 instance=ExtResource("t_teal")]
 position = Vector2(2240, 288)
 
-[node name="T369" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T369" parent="Tiles/Ceiling" unique_id=68607506 instance=ExtResource("t_dark")]
 position = Vector2(2240, 256)
 
-[node name="T370" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T370" parent="Tiles/Ceiling" unique_id=185720504 instance=ExtResource("t_blue")]
 position = Vector2(2272, 288)
 
-[node name="T371" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T371" parent="Tiles/Ceiling" unique_id=1812041340 instance=ExtResource("t_dark")]
 position = Vector2(2272, 256)
 
-[node name="T372" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T372" parent="Tiles/Ceiling" unique_id=1295181704 instance=ExtResource("t_teal")]
 position = Vector2(2304, 288)
 
-[node name="T373" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T373" parent="Tiles/Ceiling" unique_id=1705086742 instance=ExtResource("t_dark")]
 position = Vector2(2304, 256)
 
-[node name="T374" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T374" parent="Tiles/Ceiling" unique_id=1820469977 instance=ExtResource("t_teal")]
 position = Vector2(2336, 288)
 
-[node name="T375" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T375" parent="Tiles/Ceiling" unique_id=1857561256 instance=ExtResource("t_dark")]
 position = Vector2(2336, 256)
 
-[node name="T376" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T376" parent="Tiles/Ceiling" unique_id=1948456125 instance=ExtResource("t_teal")]
 position = Vector2(2368, 288)
 
-[node name="T377" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T377" parent="Tiles/Ceiling" unique_id=1809265460 instance=ExtResource("t_dark")]
 position = Vector2(2368, 256)
 
-[node name="T378" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T378" parent="Tiles/Ceiling" unique_id=802623633 instance=ExtResource("t_purple")]
 position = Vector2(2400, 288)
 
-[node name="T379" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T379" parent="Tiles/Ceiling" unique_id=176309977 instance=ExtResource("t_dark")]
 position = Vector2(2400, 256)
 
-[node name="T380" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T380" parent="Tiles/Ceiling" unique_id=1852676638 instance=ExtResource("t_teal")]
 position = Vector2(2432, 288)
 
-[node name="T381" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T381" parent="Tiles/Ceiling" unique_id=2096147111 instance=ExtResource("t_dark")]
 position = Vector2(2432, 256)
 
-[node name="T382" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T382" parent="Tiles/Ceiling" unique_id=1293285897 instance=ExtResource("t_teal")]
 position = Vector2(2464, 288)
 
-[node name="T383" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T383" parent="Tiles/Ceiling" unique_id=1833763471 instance=ExtResource("t_dark")]
 position = Vector2(2464, 256)
 
-[node name="T384" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T384" parent="Tiles/Ceiling" unique_id=30800189 instance=ExtResource("t_teal")]
 position = Vector2(2496, 288)
 
-[node name="T385" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T385" parent="Tiles/Ceiling" unique_id=402540747 instance=ExtResource("t_dark")]
 position = Vector2(2496, 256)
 
-[node name="T386" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T386" parent="Tiles/Ceiling" unique_id=977789289 instance=ExtResource("t_blue")]
 position = Vector2(2528, 288)
 
-[node name="T387" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T387" parent="Tiles/Ceiling" unique_id=399376553 instance=ExtResource("t_dark")]
 position = Vector2(2528, 256)
 
-[node name="T388" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T388" parent="Tiles/Ceiling" unique_id=1131101119 instance=ExtResource("t_teal")]
 position = Vector2(2560, 288)
 
-[node name="T389" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T389" parent="Tiles/Ceiling" unique_id=746349388 instance=ExtResource("t_dark")]
 position = Vector2(2560, 256)
 
-[node name="T390" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T390" parent="Tiles/Ceiling" unique_id=1334012908 instance=ExtResource("t_teal")]
 position = Vector2(2592, 288)
 
-[node name="T391" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T391" parent="Tiles/Ceiling" unique_id=1128778185 instance=ExtResource("t_dark")]
 position = Vector2(2592, 256)
 
-[node name="T392" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T392" parent="Tiles/Ceiling" unique_id=364283596 instance=ExtResource("t_teal")]
 position = Vector2(2624, 288)
 
-[node name="T393" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T393" parent="Tiles/Ceiling" unique_id=1812890417 instance=ExtResource("t_dark")]
 position = Vector2(2624, 256)
 
-[node name="T394" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T394" parent="Tiles/Ceiling" unique_id=2081863890 instance=ExtResource("t_purple")]
 position = Vector2(2656, 288)
 
-[node name="T395" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T395" parent="Tiles/Ceiling" unique_id=1427433771 instance=ExtResource("t_dark")]
 position = Vector2(2656, 256)
 
-[node name="T396" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T396" parent="Tiles/Ceiling" unique_id=94355275 instance=ExtResource("t_teal")]
 position = Vector2(2688, 288)
 
-[node name="T397" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T397" parent="Tiles/Ceiling" unique_id=852966540 instance=ExtResource("t_dark")]
 position = Vector2(2688, 256)
 
-[node name="T398" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T398" parent="Tiles/Ceiling" unique_id=1264861265 instance=ExtResource("t_teal")]
 position = Vector2(2720, 288)
 
-[node name="T399" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T399" parent="Tiles/Ceiling" unique_id=636122697 instance=ExtResource("t_dark")]
 position = Vector2(2720, 256)
 
-[node name="T400" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T400" parent="Tiles/Ceiling" unique_id=540111889 instance=ExtResource("t_teal")]
 position = Vector2(2752, 288)
 
-[node name="T401" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T401" parent="Tiles/Ceiling" unique_id=1592993060 instance=ExtResource("t_dark")]
 position = Vector2(2752, 256)
 
-[node name="T402" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T402" parent="Tiles/Ceiling" unique_id=37747771 instance=ExtResource("t_blue")]
 position = Vector2(2784, 288)
 
-[node name="T403" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T403" parent="Tiles/Ceiling" unique_id=523400578 instance=ExtResource("t_dark")]
 position = Vector2(2784, 256)
 
-[node name="T404" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T404" parent="Tiles/Ceiling" unique_id=1046357211 instance=ExtResource("t_teal")]
 position = Vector2(2816, 288)
 
-[node name="T405" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T405" parent="Tiles/Ceiling" unique_id=309103359 instance=ExtResource("t_dark")]
 position = Vector2(2816, 256)
 
-[node name="T406" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T406" parent="Tiles/Ceiling" unique_id=1635445670 instance=ExtResource("t_teal")]
 position = Vector2(2848, 288)
 
-[node name="T407" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T407" parent="Tiles/Ceiling" unique_id=1480960600 instance=ExtResource("t_dark")]
 position = Vector2(2848, 256)
 
-[node name="T408" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T408" parent="Tiles/Ceiling" unique_id=1869998194 instance=ExtResource("t_teal")]
 position = Vector2(2880, 288)
 
-[node name="T409" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T409" parent="Tiles/Ceiling" unique_id=225188355 instance=ExtResource("t_dark")]
 position = Vector2(2880, 256)
 
-[node name="T410" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T410" parent="Tiles/Ceiling" unique_id=92984720 instance=ExtResource("t_purple")]
 position = Vector2(2912, 288)
 
-[node name="T411" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T411" parent="Tiles/Ceiling" unique_id=2103626429 instance=ExtResource("t_dark")]
 position = Vector2(2912, 256)
 
-[node name="T412" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T412" parent="Tiles/Ceiling" unique_id=1815186354 instance=ExtResource("t_teal")]
 position = Vector2(2944, 288)
 
-[node name="T413" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T413" parent="Tiles/Ceiling" unique_id=2058176808 instance=ExtResource("t_dark")]
 position = Vector2(2944, 256)
 
-[node name="T414" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T414" parent="Tiles/Ceiling" unique_id=852413778 instance=ExtResource("t_teal")]
 position = Vector2(2976, 288)
 
-[node name="T415" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T415" parent="Tiles/Ceiling" unique_id=1803852784 instance=ExtResource("t_dark")]
 position = Vector2(2976, 256)
 
-[node name="T416" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T416" parent="Tiles/Ceiling" unique_id=738525085 instance=ExtResource("t_teal")]
 position = Vector2(3008, 288)
 
-[node name="T417" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T417" parent="Tiles/Ceiling" unique_id=415376258 instance=ExtResource("t_dark")]
 position = Vector2(3008, 256)
 
-[node name="T418" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T418" parent="Tiles/Ceiling" unique_id=1892896437 instance=ExtResource("t_blue")]
 position = Vector2(3040, 288)
 
-[node name="T419" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T419" parent="Tiles/Ceiling" unique_id=1042352836 instance=ExtResource("t_dark")]
 position = Vector2(3040, 256)
 
-[node name="T420" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T420" parent="Tiles/Ceiling" unique_id=900377070 instance=ExtResource("t_teal")]
 position = Vector2(3072, 288)
 
-[node name="T421" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T421" parent="Tiles/Ceiling" unique_id=1466055591 instance=ExtResource("t_dark")]
 position = Vector2(3072, 256)
 
-[node name="T422" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T422" parent="Tiles/Ceiling" unique_id=1660634141 instance=ExtResource("t_teal")]
 position = Vector2(3104, 288)
 
-[node name="T423" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T423" parent="Tiles/Ceiling" unique_id=1448949370 instance=ExtResource("t_dark")]
 position = Vector2(3104, 256)
 
-[node name="T424" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T424" parent="Tiles/Ceiling" unique_id=1668234351 instance=ExtResource("t_teal")]
 position = Vector2(3136, 288)
 
-[node name="T425" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T425" parent="Tiles/Ceiling" unique_id=2120542280 instance=ExtResource("t_dark")]
 position = Vector2(3136, 256)
 
-[node name="T426" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T426" parent="Tiles/Ceiling" unique_id=2101960941 instance=ExtResource("t_purple")]
 position = Vector2(3168, 288)
 
-[node name="T427" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T427" parent="Tiles/Ceiling" unique_id=1897289312 instance=ExtResource("t_dark")]
 position = Vector2(3168, 256)
 
-[node name="T428" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T428" parent="Tiles/Ceiling" unique_id=333994085 instance=ExtResource("t_teal")]
 position = Vector2(3200, 288)
 
-[node name="T429" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T429" parent="Tiles/Ceiling" unique_id=1533986181 instance=ExtResource("t_dark")]
 position = Vector2(3200, 256)
 
-[node name="T430" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T430" parent="Tiles/Ceiling" unique_id=1334246435 instance=ExtResource("t_teal")]
 position = Vector2(3232, 288)
 
-[node name="T431" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T431" parent="Tiles/Ceiling" unique_id=1386684954 instance=ExtResource("t_dark")]
 position = Vector2(3232, 256)
 
-[node name="T432" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T432" parent="Tiles/Ceiling" unique_id=814315719 instance=ExtResource("t_teal")]
 position = Vector2(3264, 288)
 
-[node name="T433" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T433" parent="Tiles/Ceiling" unique_id=411106523 instance=ExtResource("t_dark")]
 position = Vector2(3264, 256)
 
-[node name="T434" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T434" parent="Tiles/Ceiling" unique_id=556869818 instance=ExtResource("t_blue")]
 position = Vector2(3296, 288)
 
-[node name="T435" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T435" parent="Tiles/Ceiling" unique_id=186481793 instance=ExtResource("t_dark")]
 position = Vector2(3296, 256)
 
-[node name="T436" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T436" parent="Tiles/Ceiling" unique_id=1002610302 instance=ExtResource("t_teal")]
 position = Vector2(3328, 288)
 
-[node name="T437" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T437" parent="Tiles/Ceiling" unique_id=699564524 instance=ExtResource("t_dark")]
 position = Vector2(3328, 256)
 
-[node name="T438" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T438" parent="Tiles/Ceiling" unique_id=2135804601 instance=ExtResource("t_teal")]
 position = Vector2(3360, 288)
 
-[node name="T439" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T439" parent="Tiles/Ceiling" unique_id=545836401 instance=ExtResource("t_dark")]
 position = Vector2(3360, 256)
 
-[node name="T440" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T440" parent="Tiles/Ceiling" unique_id=1831811655 instance=ExtResource("t_teal")]
 position = Vector2(3392, 288)
 
-[node name="T441" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T441" parent="Tiles/Ceiling" unique_id=164727424 instance=ExtResource("t_dark")]
 position = Vector2(3392, 256)
 
-[node name="T442" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T442" parent="Tiles/Ceiling" unique_id=711763980 instance=ExtResource("t_purple")]
 position = Vector2(3424, 288)
 
-[node name="T443" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T443" parent="Tiles/Ceiling" unique_id=1584840938 instance=ExtResource("t_dark")]
 position = Vector2(3424, 256)
 
-[node name="T444" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T444" parent="Tiles/Ceiling" unique_id=779279847 instance=ExtResource("t_teal")]
 position = Vector2(3456, 288)
 
-[node name="T445" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T445" parent="Tiles/Ceiling" unique_id=1707854006 instance=ExtResource("t_dark")]
 position = Vector2(3456, 256)
 
-[node name="T446" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T446" parent="Tiles/Ceiling" unique_id=400004872 instance=ExtResource("t_teal")]
 position = Vector2(3488, 288)
 
-[node name="T447" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T447" parent="Tiles/Ceiling" unique_id=1788850180 instance=ExtResource("t_dark")]
 position = Vector2(3488, 256)
 
-[node name="T448" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T448" parent="Tiles/Ceiling" unique_id=184793372 instance=ExtResource("t_teal")]
 position = Vector2(3520, 288)
 
-[node name="T449" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T449" parent="Tiles/Ceiling" unique_id=1203696031 instance=ExtResource("t_dark")]
 position = Vector2(3520, 256)
 
-[node name="T450" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T450" parent="Tiles/Ceiling" unique_id=165414512 instance=ExtResource("t_blue")]
 position = Vector2(3552, 288)
 
-[node name="T451" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T451" parent="Tiles/Ceiling" unique_id=1119125847 instance=ExtResource("t_dark")]
 position = Vector2(3552, 256)
 
-[node name="T452" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T452" parent="Tiles/Ceiling" unique_id=863102346 instance=ExtResource("t_teal")]
 position = Vector2(3584, 288)
 
-[node name="T453" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T453" parent="Tiles/Ceiling" unique_id=749265493 instance=ExtResource("t_dark")]
 position = Vector2(3584, 256)
 
-[node name="T454" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T454" parent="Tiles/Ceiling" unique_id=1985294776 instance=ExtResource("t_teal")]
 position = Vector2(3616, 288)
 
-[node name="T455" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T455" parent="Tiles/Ceiling" unique_id=1386897240 instance=ExtResource("t_dark")]
 position = Vector2(3616, 256)
 
-[node name="T456" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T456" parent="Tiles/Ceiling" unique_id=187223406 instance=ExtResource("t_teal")]
 position = Vector2(3648, 288)
 
-[node name="T457" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T457" parent="Tiles/Ceiling" unique_id=938053827 instance=ExtResource("t_dark")]
 position = Vector2(3648, 256)
 
-[node name="T458" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T458" parent="Tiles/Ceiling" unique_id=182111129 instance=ExtResource("t_purple")]
 position = Vector2(3680, 288)
 
-[node name="T459" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T459" parent="Tiles/Ceiling" unique_id=646549843 instance=ExtResource("t_dark")]
 position = Vector2(3680, 256)
 
-[node name="T460" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T460" parent="Tiles/Ceiling" unique_id=1390274201 instance=ExtResource("t_teal")]
 position = Vector2(3712, 288)
 
-[node name="T461" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T461" parent="Tiles/Ceiling" unique_id=1520582105 instance=ExtResource("t_dark")]
 position = Vector2(3712, 256)
 
-[node name="T462" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T462" parent="Tiles/Ceiling" unique_id=126894829 instance=ExtResource("t_teal")]
 position = Vector2(3744, 288)
 
-[node name="T463" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T463" parent="Tiles/Ceiling" unique_id=523464130 instance=ExtResource("t_dark")]
 position = Vector2(3744, 256)
 
-[node name="T464" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T464" parent="Tiles/Ceiling" unique_id=1835757353 instance=ExtResource("t_teal")]
 position = Vector2(3776, 288)
 
-[node name="T465" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T465" parent="Tiles/Ceiling" unique_id=1010541426 instance=ExtResource("t_dark")]
 position = Vector2(3776, 256)
 
-[node name="T466" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T466" parent="Tiles/Ceiling" unique_id=944502771 instance=ExtResource("t_blue")]
 position = Vector2(3808, 288)
 
-[node name="T467" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T467" parent="Tiles/Ceiling" unique_id=1913845907 instance=ExtResource("t_dark")]
 position = Vector2(3808, 256)
 
-[node name="T468" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T468" parent="Tiles/Ceiling" unique_id=1144727059 instance=ExtResource("t_teal")]
 position = Vector2(3840, 288)
 
-[node name="T469" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T469" parent="Tiles/Ceiling" unique_id=1449029025 instance=ExtResource("t_dark")]
 position = Vector2(3840, 256)
 
-[node name="T470" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T470" parent="Tiles/Ceiling" unique_id=122137020 instance=ExtResource("t_teal")]
 position = Vector2(3872, 288)
 
-[node name="T471" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T471" parent="Tiles/Ceiling" unique_id=393270330 instance=ExtResource("t_dark")]
 position = Vector2(3872, 256)
 
-[node name="T472" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T472" parent="Tiles/Ceiling" unique_id=346622004 instance=ExtResource("t_teal")]
 position = Vector2(3904, 288)
 
-[node name="T473" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T473" parent="Tiles/Ceiling" unique_id=590428046 instance=ExtResource("t_dark")]
 position = Vector2(3904, 256)
 
-[node name="T474" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T474" parent="Tiles/Ceiling" unique_id=414638508 instance=ExtResource("t_purple")]
 position = Vector2(3936, 288)
 
-[node name="T475" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T475" parent="Tiles/Ceiling" unique_id=20691233 instance=ExtResource("t_dark")]
 position = Vector2(3936, 256)
 
-[node name="T476" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T476" parent="Tiles/Ceiling" unique_id=1377859194 instance=ExtResource("t_teal")]
 position = Vector2(3968, 288)
 
-[node name="T477" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T477" parent="Tiles/Ceiling" unique_id=1748995006 instance=ExtResource("t_dark")]
 position = Vector2(3968, 256)
 
-[node name="T478" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T478" parent="Tiles/Ceiling" unique_id=313994793 instance=ExtResource("t_teal")]
 position = Vector2(4000, 288)
 
-[node name="T479" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T479" parent="Tiles/Ceiling" unique_id=649501452 instance=ExtResource("t_dark")]
 position = Vector2(4000, 256)
 
-[node name="T480" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T480" parent="Tiles/Ceiling" unique_id=2115292429 instance=ExtResource("t_teal")]
 position = Vector2(4032, 288)
 
-[node name="T481" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T481" parent="Tiles/Ceiling" unique_id=1881157628 instance=ExtResource("t_dark")]
 position = Vector2(4032, 256)
 
-[node name="T482" parent="Tiles/Ceiling" instance=ExtResource("t_blue")]
+[node name="T482" parent="Tiles/Ceiling" unique_id=401165848 instance=ExtResource("t_blue")]
 position = Vector2(4064, 288)
 
-[node name="T483" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T483" parent="Tiles/Ceiling" unique_id=1904104532 instance=ExtResource("t_dark")]
 position = Vector2(4064, 256)
 
-[node name="T484" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T484" parent="Tiles/Ceiling" unique_id=1385543340 instance=ExtResource("t_teal")]
 position = Vector2(4096, 288)
 
-[node name="T485" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T485" parent="Tiles/Ceiling" unique_id=1694574409 instance=ExtResource("t_dark")]
 position = Vector2(4096, 256)
 
-[node name="T486" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T486" parent="Tiles/Ceiling" unique_id=250931858 instance=ExtResource("t_teal")]
 position = Vector2(4128, 288)
 
-[node name="T487" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T487" parent="Tiles/Ceiling" unique_id=343815373 instance=ExtResource("t_dark")]
 position = Vector2(4128, 256)
 
-[node name="T488" parent="Tiles/Ceiling" instance=ExtResource("t_teal")]
+[node name="T488" parent="Tiles/Ceiling" unique_id=93888363 instance=ExtResource("t_teal")]
 position = Vector2(4160, 288)
 
-[node name="T489" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T489" parent="Tiles/Ceiling" unique_id=1602445495 instance=ExtResource("t_dark")]
 position = Vector2(4160, 256)
 
-[node name="T490" parent="Tiles/Ceiling" instance=ExtResource("t_purple")]
+[node name="T490" parent="Tiles/Ceiling" unique_id=1587601061 instance=ExtResource("t_purple")]
 position = Vector2(4192, 288)
 
-[node name="T491" parent="Tiles/Ceiling" instance=ExtResource("t_dark")]
+[node name="T491" parent="Tiles/Ceiling" unique_id=1686588643 instance=ExtResource("t_dark")]
 position = Vector2(4192, 256)
 
-[node name="T492" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="Blocks" type="Node2D" parent="Tiles" unique_id=590263683]
+
+[node name="T492" parent="Tiles/Blocks" unique_id=1864939099 instance=ExtResource("t_teal")]
 position = Vector2(2368, 544)
 
-[node name="T493" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="T493" parent="Tiles/Blocks" unique_id=106593655 instance=ExtResource("t_teal")]
 position = Vector2(2368, 512)
 
-[node name="T494" parent="Tiles/Blocks" instance=ExtResource("t_purple")]
+[node name="T494" parent="Tiles/Blocks" unique_id=1791857822 instance=ExtResource("t_purple")]
 position = Vector2(2400, 544)
 
-[node name="T495" parent="Tiles/Blocks" instance=ExtResource("t_purple")]
+[node name="T495" parent="Tiles/Blocks" unique_id=1083598315 instance=ExtResource("t_purple")]
 position = Vector2(2400, 512)
 
-[node name="T496" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="T496" parent="Tiles/Blocks" unique_id=1683848471 instance=ExtResource("t_teal")]
 position = Vector2(2688, 320)
 
-[node name="T497" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="T497" parent="Tiles/Blocks" unique_id=1158298545 instance=ExtResource("t_teal")]
 position = Vector2(2688, 352)
 
-[node name="T498" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="T498" parent="Tiles/Blocks" unique_id=731110530 instance=ExtResource("t_teal")]
 position = Vector2(2720, 320)
 
-[node name="T499" parent="Tiles/Blocks" instance=ExtResource("t_teal")]
+[node name="T499" parent="Tiles/Blocks" unique_id=1761612036 instance=ExtResource("t_teal")]
 position = Vector2(2720, 352)
 
-[node name="Spikes" type="Node2D" parent="."]
+[node name="Spikes" type="Node2D" parent="." unique_id=1863297339]
 
-[node name="FloorSpike1" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike1" parent="Spikes" unique_id=1662263528 instance=ExtResource("spike")]
 position = Vector2(816, 576)
 
-[node name="FloorSpike2" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike2" parent="Spikes" unique_id=2106286902 instance=ExtResource("spike")]
 position = Vector2(848, 576)
 
-[node name="FloorSpike3" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike3" parent="Spikes" unique_id=719237870 instance=ExtResource("spike")]
 position = Vector2(880, 576)
 
-[node name="FloorSpike4" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike4" parent="Spikes" unique_id=1544945143 instance=ExtResource("spike")]
 position = Vector2(2992, 576)
 
-[node name="FloorSpike5" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike5" parent="Spikes" unique_id=1377686433 instance=ExtResource("spike")]
 position = Vector2(3024, 576)
 
-[node name="FloorSpike6" parent="Spikes" instance=ExtResource("spike")]
+[node name="FloorSpike6" parent="Spikes" unique_id=750080755 instance=ExtResource("spike")]
 position = Vector2(3056, 576)
 
-[node name="CeilingSpike1" parent="Spikes" instance=ExtResource("spike")]
+[node name="CeilingSpike1" parent="Spikes" unique_id=306693197 instance=ExtResource("spike")]
 position = Vector2(1200, 320)
 rotation = 3.1415927
 
-[node name="CeilingSpike2" parent="Spikes" instance=ExtResource("spike")]
+[node name="CeilingSpike2" parent="Spikes" unique_id=300419136 instance=ExtResource("spike")]
 position = Vector2(1232, 320)
 rotation = 3.1415927
 
-[node name="CeilingSpike3" parent="Spikes" instance=ExtResource("spike")]
+[node name="CeilingSpike3" parent="Spikes" unique_id=1145034299 instance=ExtResource("spike")]
 position = Vector2(1264, 320)
 rotation = 3.1415927
 
-[node name="CeilingSpike4" parent="Spikes" instance=ExtResource("spike")]
+[node name="CeilingSpike4" parent="Spikes" unique_id=411074800 instance=ExtResource("spike")]
 position = Vector2(3344, 320)
 rotation = 3.1415927
 
-[node name="CeilingSpike5" parent="Spikes" instance=ExtResource("spike")]
+[node name="CeilingSpike5" parent="Spikes" unique_id=332814448 instance=ExtResource("spike")]
 position = Vector2(3376, 320)
 rotation = 3.1415927
 
-[node name="Fans" type="Node2D" parent="."]
+[node name="Fans" type="Node2D" parent="." unique_id=1963022286]
 
-[node name="Fan1" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan1" parent="Fans" unique_id=442416258 instance=ExtResource("fan")]
 position = Vector2(500, 528)
 
-[node name="Fan2" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan2" parent="Fans" unique_id=1454296843 instance=ExtResource("fan")]
 position = Vector2(848, 368)
 
-[node name="Fan3" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan3" parent="Fans" unique_id=883833760 instance=ExtResource("fan")]
 position = Vector2(1232, 528)
 
-[node name="Fan4" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan4" parent="Fans" unique_id=581625912 instance=ExtResource("fan")]
 position = Vector2(1600, 368)
 
-[node name="Fan5" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan5" parent="Fans" unique_id=1204800168 instance=ExtResource("fan")]
 position = Vector2(2016, 528)
 
-[node name="Fan6" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan6" parent="Fans" unique_id=1267426678 instance=ExtResource("fan")]
 position = Vector2(2400, 368)
 
-[node name="Fan7" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan7" parent="Fans" unique_id=1675716724 instance=ExtResource("fan")]
 position = Vector2(2720, 528)
 
-[node name="Fan8" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan8" parent="Fans" unique_id=460389029 instance=ExtResource("fan")]
 position = Vector2(3024, 368)
 
-[node name="Fan9" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan9" parent="Fans" unique_id=1525798070 instance=ExtResource("fan")]
 position = Vector2(3360, 528)
 
-[node name="Fan10" parent="Fans" instance=ExtResource("fan")]
+[node name="Fan10" parent="Fans" unique_id=922384278 instance=ExtResource("fan")]
 position = Vector2(3712, 368)
 
-[node name="Finish" parent="." instance=ExtResource("finish")]
+[node name="Finish" parent="." unique_id=1478842079 instance=ExtResource("finish")]
 position = Vector2(4000, 448)
 scale = Vector2(1, 1.8)
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=895649899 instance=ExtResource("player")]
 position = Vector2(96, 528)
+crash_speed = 0.0
 can_flip_gravity = true
 auto_run = true
 can_jump = false
-crash_speed = 0.0
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=883200148]
 zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 190
@@ -1682,4 +1683,4 @@ drag_horizontal_enabled = true
 drag_vertical_enabled = true
 script = ExtResource("cam")
 
-[node name="CanvasLayer" parent="." instance=ExtResource("hud")]
+[node name="CanvasLayer" parent="." unique_id=75257571 instance=ExtResource("hud")]

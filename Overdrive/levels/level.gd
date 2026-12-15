@@ -10,6 +10,7 @@ extends Node2D
 @export var hide_on_finish: Array[CanvasItem]
 @export var beat_clock: BeatClock
 @export var timed := true
+@export var volume_freeze := 0.0
 
 const LEVEL_SELECT := "res://level_select.tscn"
 
@@ -28,12 +29,12 @@ func _ready() -> void:
 	if timer_label and not timed:
 		timer_label.hide()
 	GameState.reset_level()
+	Volume.freeze_duration = volume_freeze
 	Volume.reset(start_volume)
 	Controls.apply_layout(layout)
 	if result_label:
 		result_label.hide()
 	_show_rules()
-
 
 func _show_rules() -> void:
 	if not LevelTexts.RULES.has(level_id) or GameState.rules_shown_for == level_id:
@@ -49,7 +50,8 @@ func _process(delta: float) -> void:
 		return
 	if not running:
 		return
-	time += delta
+	if not Volume.is_frozen():
+		time += delta
 	if player and (player.global_position.y > fall_limit or player.global_position.y < top_limit):
 		restart()
 
@@ -66,10 +68,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var next: String = GameState.next_level_path(scene_file_path)
 		get_tree().change_scene_to_file(next if next != "" else LEVEL_SELECT)
 
-
 func restart() -> void:
 	get_tree().reload_current_scene()
-
 
 func finish() -> void:
 	if not running:

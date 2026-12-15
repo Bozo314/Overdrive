@@ -31,5 +31,5 @@ const RULES := {
 		"pages": ["The crowd is closing in from both sides.\n\nLEFT / RIGHT arrows: choose a side\nType  .  ;  [  =  in order to blast that side back\n\nA wrong key resets the charge. Survive for 45 seconds."]},
 	"rock_2": {
 		"title": "LEVEL 10: ROCK", "verb": "Crank it HARDER", "color": Color("FF4D4D"),
-		"pages": ["The keys burn out after every blast.\n\nWatch the CHARGE display at the top: it shows the new keys each time.\n\nLEFT / RIGHT arrows: choose a side"]}
+		"pages": ["The keys burn out after every blast and switch to a new diagonal, like B H U 8 or X D R 5.\n\nWatch the CHARGE display at the top: it shows the new keys each time.\n\nLEFT / RIGHT arrows: choose a side"]}
 }

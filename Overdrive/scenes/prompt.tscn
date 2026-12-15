@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yri3qxhlnrpt"]
 
 [ext_resource type="Script" uid="uid://b2toyxyq8yg5v" path="res://scripts/prompt.gd" id="1_0xlvs"]
-[ext_resource type="Texture2D" path="res://assets/country_crowd.png" id="2_b70cq"]
+[ext_resource type="Texture2D" uid="uid://iydo700mv6od" path="res://assets/country_crowd.png" id="2_b70cq"]
 [ext_resource type="LabelSettings" path="res://fonts/hud_sequence.tres" id="3_keytext"]
 
 [node name="Prompt" type="Node2D" unique_id=1162460246]

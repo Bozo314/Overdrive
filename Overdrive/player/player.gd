@@ -40,6 +40,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_crashed:
 		return
+	if Volume.is_frozen():
+		velocity = Vector2.ZERO
+		_update_visuals(0.0)
+		return
 	if can_flip_gravity and Input.is_action_just_pressed("flip_gravity"):
 		if is_on_floor() or not flip_only_on_ground:
 			flip_gravity()

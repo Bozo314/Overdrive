@@ -1,7 +1,7 @@
 class_name Prompt
 extends Node2D
 
-const SHORT_NAMES := {KEY_DELETE: "DEL", KEY_CAPSLOCK: "CAPS", KEY_ENTER: "ENTER",KEY_QUOTELEFT: "`", KEY_BACKSLASH: "\\", KEY_BRACKETRIGHT: "]", KEY_COMMA: ","}
+const SHORT_NAMES := {KEY_DELETE: "DEL", KEY_CAPSLOCK: "CAPS", KEY_ENTER: "ENTER", KEY_QUOTELEFT: "~ `", KEY_BACKSLASH: "\\ |", KEY_BRACKETRIGHT: "] }", KEY_COMMA: ", <"}
 
 @export var enter_distance := 300.0
 @export var enter_time := 0.5
@@ -50,3 +50,4 @@ func pop(hit: bool) -> void:
 		tween.tween_property(self, "position:x", position.x + 400.0, 0.5)
 		tween.parallel().tween_property(self, "modulate:a", 0.0, 0.5)
 	tween.tween_callback(queue_free)
+	

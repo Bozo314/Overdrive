@@ -1,20 +1,17 @@
 [gd_scene format=3 uid="uid://rspr1umm42ro"]
 
-[ext_resource type="Texture2D" path="res://assets/drummer.png" id="drummer_tex"]
-[ext_resource type="LabelSettings" path="res://fonts/hud_sequence.tres" id="seq_style"]
-
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_flu4f"]
 [ext_resource type="Script" uid="uid://3henn8l4fbxm" path="res://scripts/rock.gd" id="2_64tr1"]
 [ext_resource type="Texture2D" uid="uid://dg1m0pojrn7s1" path="res://Untitled614_20261212235928.png" id="2_aihg8"]
 [ext_resource type="Texture2D" uid="uid://dfemk6yevgvfl" path="res://assets/rock_bg.jpg" id="2_d3lkq"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_yn2kc"]
 [ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="6_aihg8"]
+[ext_resource type="Texture2D" uid="uid://dopelyfsf1c8w" path="res://assets/drummer.png" id="drummer_tex"]
+[ext_resource type="LabelSettings" path="res://fonts/hud_sequence.tres" id="seq_style"]
 
-[node name="Rock1" type="Node2D" unique_id=203541237 node_paths=PackedStringArray("result_label", "timer_label")]
+[node name="Rock1" type="Node2D" unique_id=203541237]
 script = ExtResource("1_flu4f")
 level_id = "rock_1"
-result_label = NodePath("")
-timer_label = NodePath("")
 timed = false
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=930716478]
@@ -41,24 +38,23 @@ centered = false
 offset = Vector2(0, -2000)
 
 [node name="Drummer" type="Sprite2D" parent="." unique_id=1253201639]
-position = Vector2(640, 500)
+position = Vector2(640, 527)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("drummer_tex")
-
 
 [node name="Stage" type="Node2D" parent="." unique_id=726499760 node_paths=PackedStringArray("left_crowd", "right_crowd", "sequence_label")]
 script = ExtResource("2_64tr1")
 left_crowd = NodePath("../LeftCrowd")
 right_crowd = NodePath("../RightCrowd")
 sequence_label = NodePath("../RockHUD/Sequence")
-reach_distance = 100.0
 ground_y = 600.0
+reach_distance = 100.0
 
 [node name="CanvasLayer" parent="." unique_id=574447467 instance=ExtResource("6_aihg8")]
 
-[node name="RockHUD" type="CanvasLayer" parent="."]
+[node name="RockHUD" type="CanvasLayer" parent="." unique_id=244932353]
 
-[node name="Sequence" type="Label" parent="RockHUD" groups=["hide_on_finish"]]
+[node name="Sequence" type="Label" parent="RockHUD" unique_id=1521249529 groups=["hide_on_finish"]]
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 70.0

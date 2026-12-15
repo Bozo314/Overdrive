@@ -1,18 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtetxqur6cb8k"]
 
-[ext_resource type="Texture2D" path="res://assets/waltz/bush.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://dlgvee4kmr0ue" path="res://assets/waltz/bush.png" id="1_tex"]
 
 [sub_resource type="RectangleShape2D" id="Shape_cover"]
-size = Vector2(145, 96)
+size = Vector2(185, 96)
 
-[node name="Cover_bush" type="Area2D" groups=["cover"]]
+[node name="Cover_bush" type="Area2D" unique_id=374312709 groups=["cover"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -48)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1289048323]
+position = Vector2(0.5000019, -45.999992)
 shape = SubResource("Shape_cover")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=664357049]
 z_index = 1
-position = Vector2(0, -61.8)
+position = Vector2(0, -54)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("1_tex")

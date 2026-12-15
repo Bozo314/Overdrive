@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bwgr1cafm4qh5"]
 
-[ext_resource type="Texture2D" path="res://assets/waltz/tree_2.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bnwwg4or5va1d" path="res://assets/waltz/tree_2.png" id="1_tex"]
 
 [sub_resource type="RectangleShape2D" id="Shape_cover"]
-size = Vector2(84, 96)
+size = Vector2(121, 96)
 
-[node name="Cover_tree_2" type="Area2D" groups=["cover"]]
+[node name="Cover_tree_2" type="Area2D" unique_id=364900382 groups=["cover"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -48)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1251576780]
+position = Vector2(1.5, -48)
 shape = SubResource("Shape_cover")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=66546516]
 z_index = 1
 position = Vector2(0, -121.9)
 scale = Vector2(1.25, 1.25)

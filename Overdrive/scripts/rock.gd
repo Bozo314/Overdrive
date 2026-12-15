@@ -1,8 +1,8 @@
 extends Node2D
 
 const START_KEYS := [KEY_PERIOD, KEY_SEMICOLON, KEY_BRACKETLEFT, KEY_EQUAL]
-const SPARE_KEYS := [KEY_MINUS, KEY_E, KEY_I, KEY_O, KEY_P, KEY_K, KEY_L, KEY_J, KEY_U, KEY_M, KEY_N]
-const SHORT_NAMES := {KEY_PERIOD: ".", KEY_SEMICOLON: ";", KEY_BRACKETLEFT: "[", KEY_EQUAL: "=", KEY_MINUS: "-"}
+const DIAGONALS := [[KEY_Z, KEY_S, KEY_E, KEY_4], [KEY_X, KEY_D, KEY_R, KEY_5], [KEY_C, KEY_F, KEY_T, KEY_6], [KEY_V, KEY_G, KEY_Y, KEY_7], [KEY_B, KEY_H, KEY_U, KEY_8], [KEY_N, KEY_J, KEY_I, KEY_9], [KEY_M, KEY_K, KEY_O, KEY_0], [KEY_COMMA, KEY_L, KEY_P, KEY_MINUS], [KEY_PERIOD, KEY_SEMICOLON, KEY_BRACKETLEFT, KEY_EQUAL]]
+const SHORT_NAMES := {KEY_PERIOD: ".", KEY_SEMICOLON: ";", KEY_BRACKETLEFT: "[", KEY_EQUAL: "=", KEY_MINUS: "-", KEY_COMMA: ","}
 
 @export var left_crowd: Node2D
 @export var right_crowd: Node2D
@@ -20,8 +20,7 @@ const SHORT_NAMES := {KEY_PERIOD: ".", KEY_SEMICOLON: ";", KEY_BRACKETLEFT: "[",
 @export var fans_per_blast := 3
 
 var keys: Array = START_KEYS.duplicate()
-var spare: Array = SPARE_KEYS.duplicate()
-var burnt: Array = []
+var deck: Array = []
 var progress := 0
 var side := 1
 var distance := {-1: 0.0, 1: 0.0}
@@ -29,7 +28,6 @@ var elapsed := 0.0
 var done := false
 
 func _ready() -> void:
-	spare.shuffle()
 	distance[-1] = start_distance
 	distance[1] = start_distance
 	_place_crowds(1.0)
@@ -91,13 +89,14 @@ func _blast() -> void:
 		_burn_keys()
 
 func _burn_keys() -> void:
-	burnt.append_array(keys)
-	for e in keys.size():
-		if spare.is_empty():
-			spare = burnt
-			burnt = []
-			spare.shuffle()
-		keys[e] = spare.pop_back()
+	if deck.is_empty():
+		deck = DIAGONALS.duplicate()
+		deck.shuffle()
+	var next: Array = deck.pop_back()
+	if next == keys:
+		deck.push_front(next)
+		next = deck.pop_back()
+	keys = next.duplicate()
 
 func _key_name(e: Key) -> String:
 	if SHORT_NAMES.has(e):
@@ -119,3 +118,4 @@ func _update_label() -> void:
 	var facing := "<<< LEFT" if side == -1 else "RIGHT >>>"
 	var time_left := maxf(0.0, survive_time - elapsed)
 	sequence_label.text = "%s\nCHARGE:  %s\nSurvive: %d s" % [facing, "  ".join(parts), ceili(time_left)]
+	

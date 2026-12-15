@@ -1,8 +1,5 @@
 [gd_scene format=3 uid="uid://of3epcsvcamg"]
 
-
-[ext_resource type="AudioStream" path="res://music/down_the_river.ogg" id="music_track"]
-[ext_resource type="Texture2D" path="res://assets/guitarist.png" id="guitarist_tex"]
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_suhkf"]
 [ext_resource type="Script" uid="uid://cm0sgx4sifbho" path="res://scripts/beat_clock.gd" id="2_dcjnt"]
 [ext_resource type="Texture2D" uid="uid://d2xp1oykh6xo0" path="res://assets/country_bg.jpg" id="2_qbpja"]
@@ -11,14 +8,14 @@
 [ext_resource type="Script" uid="uid://due2m42gw6ps3" path="res://scripts/country.gd" id="4_b2p2p"]
 [ext_resource type="PackedScene" uid="uid://yri3qxhlnrpt" path="res://scenes/prompt.tscn" id="5_iypkk"]
 [ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="8_b2p2p"]
+[ext_resource type="Texture2D" uid="uid://b5vkdvcpvwbb2" path="res://assets/guitarist.png" id="guitarist_tex"]
+[ext_resource type="AudioStream" uid="uid://cw746robw88d4" path="res://music/down_the_river.ogg" id="music_track"]
 
-[node name="Country1" type="Node2D" unique_id=92418978 node_paths=PackedStringArray("result_label", "timer_label", "hide_on_finish", "beat_clock")]
+[node name="Country1" type="Node2D" unique_id=92418978 node_paths=PackedStringArray("hide_on_finish", "beat_clock")]
 script = ExtResource("1_suhkf")
 level_id = "country_1"
 start_volume = 4
-result_label = NodePath("")
-timer_label = NodePath("")
-hide_on_finish = [NodePath("")]
+hide_on_finish = [null]
 beat_clock = NodePath("BeatClock")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1985379204]
@@ -34,16 +31,15 @@ beat_clock = NodePath("../BeatClock")
 prompt_scene = ExtResource("5_iypkk")
 beats_between = 4
 
-[node name="BeatClock" type="Node" parent="." node_paths=PackedStringArray("music") unique_id=2027587948]
+[node name="BeatClock" type="Node" parent="." unique_id=2027587948 node_paths=PackedStringArray("music")]
 script = ExtResource("2_dcjnt")
 music = NodePath("Music")
 music_bpm = 83.35
-music_first_beat = 0.0
 
 [node name="Tick" type="AudioStreamPlayer" parent="BeatClock" unique_id=1740773100]
 stream = ExtResource("3_qbpja")
 
-[node name="Music" type="AudioStreamPlayer" parent="BeatClock"]
+[node name="Music" type="AudioStreamPlayer" parent="BeatClock" unique_id=298825026]
 stream = ExtResource("music_track")
 volume_db = -3.0
 
@@ -52,6 +48,5 @@ position = Vector2(170, 625)
 scale = Vector2(0.667, 0.667)
 texture = ExtResource("guitarist_tex")
 offset = Vector2(0, -225)
-
 
 [node name="CanvasLayer" parent="." unique_id=574447467 instance=ExtResource("8_b2p2p")]
