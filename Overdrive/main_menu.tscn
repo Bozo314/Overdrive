@@ -40,7 +40,7 @@ texture = ExtResource("3_art")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TitlePlaceholder" type="Label" parent="." unique_id=1503125727]
+[node name="OgTitle" type="Label" parent="." unique_id=1503125727]
 visible = false
 layout_mode = 0
 offset_left = 40.0
@@ -217,13 +217,18 @@ Made for the MFG Gamblers Jam: Cranked to 11
 Team: Celino Jayasinghe, Berry Akram and Lana Shady
 
 MUSIC
-Menu: \"Can Be So Beautiful\" by cinameng
+Menu: \"Can Be So Beautiful\" by cinameng (CC0)
 Hip-hop: \"Try me!\" by iamoneabe (CC0)
 Waltz: \"Snowfall\" by Kistol (CC0)
 Country: \"Down the river\" by Komiku (CC0)
 EDM: \"Technological Messup\" by Centurion_of_war (CC0)
 Rock: \"Unchained Destiny\" by nene (CC0)
 All tracks from OpenGameArt.org
+
+SFX:
+Metronome tick: \"Metronome\" by freesound_community (Pixabay)
+Phone ringing: \"Phone Ringing\" by Dragon Studio (Pixabay)
+Hang up: \"Cell Phone Hang Up\" by freesound_community (Pixabay)
 
 FONTS
 Sedgwick Ave Display (SIL OFL) and Permanent Marker (Apache 2.0), from Google Fonts"

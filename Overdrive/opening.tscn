@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bedx5qrtvybqr"]
 
 [ext_resource type="Script" uid="uid://d1pmoxj7upslw" path="res://scripts/opening_scene.gd" id="1_open"]
-[ext_resource type="AudioStream" uid="uid://q8lsjo5xem4l" path="res://sounds/phone_ring.wav" id="3_ring"]
-[ext_resource type="AudioStream" uid="uid://2syutnyanbi7" path="res://sounds/hangup.wav" id="4_hang"]
+[ext_resource type="AudioStream" uid="uid://dixmkaeiy1e2g" path="res://sounds/freesound_community-cell-phone-hang-up-100514.mp3" id="12_rbkd8"]
+[ext_resource type="AudioStream" uid="uid://s2t7uavktt28" path="res://sounds/dragon-studio-phone-ringing-382734.mp3" id="13_ghaoo"]
 [ext_resource type="Texture2D" uid="uid://dfemk6yevgvfl" path="res://assets/rock_bg.jpg" id="14_rbkd8"]
 [ext_resource type="Texture2D" uid="uid://btc0raobb1ckt" path="res://assets/vn/jenna_bad_news.png" id="jenna_bad_news"]
 [ext_resource type="Texture2D" uid="uid://dtmkdv8botcb5" path="res://assets/vn/jenna_point.png" id="jenna_point"]
@@ -56,8 +56,8 @@ name_colors = Dictionary[String, Color]({
 "Player": Color(0.1, 0.94, 0.94, 1)
 })
 sounds = Dictionary[String, AudioStream]({
-"hangup": ExtResource("4_hang"),
-"ring": ExtResource("3_ring")
+"hangup": ExtResource("12_rbkd8"),
+"ring": ExtResource("13_ghaoo")
 })
 room_texture = ExtResource("14_rbkd8")
 script_text = "@black

@@ -1638,13 +1638,13 @@ position = Vector2(500, 528)
 position = Vector2(848, 368)
 
 [node name="Fan3" parent="Fans" unique_id=883833760 instance=ExtResource("fan")]
-position = Vector2(1232, 528)
+position = Vector2(1232, 520)
 
 [node name="Fan4" parent="Fans" unique_id=581625912 instance=ExtResource("fan")]
 position = Vector2(1600, 368)
 
 [node name="Fan5" parent="Fans" unique_id=1204800168 instance=ExtResource("fan")]
-position = Vector2(2016, 528)
+position = Vector2(2016, 512)
 
 [node name="Fan6" parent="Fans" unique_id=1267426678 instance=ExtResource("fan")]
 position = Vector2(2400, 368)

@@ -1,27 +1,25 @@
 [gd_scene format=3 uid="uid://btty2h8mcy8bb"]
 
-[ext_resource type="AudioStream" path="res://music/snowfall.ogg" id="music_track"]
-[ext_resource type="PackedScene" path="res://scenes/tiles/road_dirt.tscn" id="ground_tile"]
-
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_63t8w"]
 [ext_resource type="Texture2D" uid="uid://8vdsnu6howut" path="res://assets/waltz_bg.jpg" id="2_5ehx5"]
 [ext_resource type="PackedScene" uid="uid://b1vhnn4qtijrt" path="res://scenes/finish.tscn" id="2_58v65"]
 [ext_resource type="Script" uid="uid://cm0sgx4sifbho" path="res://scripts/beat_clock.gd" id="2_n34tg"]
-[ext_resource type="AudioStream" uid="uid://ds3oqte14rgbn" path="res://sounds/test_tick.wav" id="3_n34tg"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_p5co5"]
 [ext_resource type="PackedScene" uid="uid://dnkplejqlnvjt" path="res://player/waltz_player.tscn" id="3_set4a"]
 [ext_resource type="PackedScene" uid="uid://bm81saao52hp3" path="res://scenes/poster.tscn" id="5_set4a"]
+[ext_resource type="AudioStream" uid="uid://br3ij2248l7vy" path="res://sounds/freesound_community-metronome-85688.mp3" id="6_pf3v1"]
 [ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="10_jv55r"]
-[ext_resource type="PackedScene" path="res://scenes/covers/tree_1.tscn" id="cv_tree_1"]
-[ext_resource type="PackedScene" path="res://scenes/covers/bush.tscn" id="cv_bush"]
-[ext_resource type="PackedScene" path="res://scenes/covers/tree_2.tscn" id="cv_tree_2"]
-
+[ext_resource type="PackedScene" uid="uid://dtetxqur6cb8k" path="res://scenes/covers/bush.tscn" id="cv_bush"]
+[ext_resource type="PackedScene" uid="uid://dex115yalm2s" path="res://scenes/covers/tree_1.tscn" id="cv_tree_1"]
+[ext_resource type="PackedScene" uid="uid://bwgr1cafm4qh5" path="res://scenes/covers/tree_2.tscn" id="cv_tree_2"]
+[ext_resource type="PackedScene" path="res://scenes/tiles/road_dirt.tscn" id="ground_tile"]
+[ext_resource type="AudioStream" uid="uid://b7ggbbypl2llk" path="res://music/snowfall.ogg" id="music_track"]
 
 [node name="Waltz1" type="Node2D" unique_id=1166358784 node_paths=PackedStringArray("hide_on_finish", "beat_clock")]
 script = ExtResource("1_63t8w")
 level_id = "waltz_1"
 start_volume = 6
-hide_on_finish = [NodePath("")]
+hide_on_finish = [null]
 beat_clock = NodePath("BeatClock")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=535191843]
@@ -34,17 +32,18 @@ script = ExtResource("3_p5co5")
 [node name="Finish" parent="." unique_id=337324083 instance=ExtResource("2_58v65")]
 position = Vector2(2760, 482)
 
-[node name="BeatClock" type="Node" parent="." unique_id=2145145978 node_paths=PackedStringArray("music", "tick")]
+[node name="BeatClock" type="Node" parent="." unique_id=2145145978 node_paths=PackedStringArray("tick", "music")]
 script = ExtResource("2_n34tg")
+tick = NodePath("Tick")
 music = NodePath("Music")
 music_bpm = 80.0
 music_first_beat = 0.05
-tick = NodePath("Tick")
 
 [node name="Tick" type="AudioStreamPlayer" parent="BeatClock" unique_id=219342807]
-stream = ExtResource("3_n34tg")
+stream = ExtResource("6_pf3v1")
+volume_db = -8.712
 
-[node name="Music" type="AudioStreamPlayer" parent="BeatClock"]
+[node name="Music" type="AudioStreamPlayer" parent="BeatClock" unique_id=851920143]
 stream = ExtResource("music_track")
 volume_db = -3.0
 
@@ -54,371 +53,371 @@ beat_clock = NodePath("../BeatClock")
 hit_window = 0.22
 poster_scene = ExtResource("5_set4a")
 
-[node name="Ground" type="Node2D" parent="."]
+[node name="Ground" type="Node2D" parent="." unique_id=1424333587]
 
-[node name="T1" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T1" parent="Ground" unique_id=1475112893 instance=ExtResource("ground_tile")]
 position = Vector2(0, 553)
 
-[node name="T2" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T2" parent="Ground" unique_id=655551600 instance=ExtResource("ground_tile")]
 position = Vector2(32, 553)
 
-[node name="T3" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T3" parent="Ground" unique_id=73832670 instance=ExtResource("ground_tile")]
 position = Vector2(64, 553)
 
-[node name="T4" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T4" parent="Ground" unique_id=1631333720 instance=ExtResource("ground_tile")]
 position = Vector2(96, 553)
 
-[node name="T5" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T5" parent="Ground" unique_id=1134908725 instance=ExtResource("ground_tile")]
 position = Vector2(128, 553)
 
-[node name="T6" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T6" parent="Ground" unique_id=136915831 instance=ExtResource("ground_tile")]
 position = Vector2(160, 553)
 
-[node name="T7" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T7" parent="Ground" unique_id=646802628 instance=ExtResource("ground_tile")]
 position = Vector2(192, 553)
 
-[node name="T8" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T8" parent="Ground" unique_id=1110958579 instance=ExtResource("ground_tile")]
 position = Vector2(224, 553)
 
-[node name="T9" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T9" parent="Ground" unique_id=1933999533 instance=ExtResource("ground_tile")]
 position = Vector2(256, 553)
 
-[node name="T10" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T10" parent="Ground" unique_id=1720853969 instance=ExtResource("ground_tile")]
 position = Vector2(288, 553)
 
-[node name="T11" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T11" parent="Ground" unique_id=2080169647 instance=ExtResource("ground_tile")]
 position = Vector2(320, 553)
 
-[node name="T12" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T12" parent="Ground" unique_id=1644506937 instance=ExtResource("ground_tile")]
 position = Vector2(352, 553)
 
-[node name="T13" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T13" parent="Ground" unique_id=1037065107 instance=ExtResource("ground_tile")]
 position = Vector2(384, 553)
 
-[node name="T14" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T14" parent="Ground" unique_id=786250912 instance=ExtResource("ground_tile")]
 position = Vector2(416, 553)
 
-[node name="T15" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T15" parent="Ground" unique_id=146461154 instance=ExtResource("ground_tile")]
 position = Vector2(448, 553)
 
-[node name="T16" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T16" parent="Ground" unique_id=1722883745 instance=ExtResource("ground_tile")]
 position = Vector2(480, 553)
 
-[node name="T17" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T17" parent="Ground" unique_id=35351878 instance=ExtResource("ground_tile")]
 position = Vector2(512, 553)
 
-[node name="T18" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T18" parent="Ground" unique_id=1774125538 instance=ExtResource("ground_tile")]
 position = Vector2(544, 553)
 
-[node name="T19" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T19" parent="Ground" unique_id=396859993 instance=ExtResource("ground_tile")]
 position = Vector2(576, 553)
 
-[node name="T20" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T20" parent="Ground" unique_id=269474027 instance=ExtResource("ground_tile")]
 position = Vector2(608, 553)
 
-[node name="T21" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T21" parent="Ground" unique_id=672582027 instance=ExtResource("ground_tile")]
 position = Vector2(640, 553)
 
-[node name="T22" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T22" parent="Ground" unique_id=1322554933 instance=ExtResource("ground_tile")]
 position = Vector2(672, 553)
 
-[node name="T23" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T23" parent="Ground" unique_id=1682861841 instance=ExtResource("ground_tile")]
 position = Vector2(704, 553)
 
-[node name="T24" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T24" parent="Ground" unique_id=879111962 instance=ExtResource("ground_tile")]
 position = Vector2(736, 553)
 
-[node name="T25" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T25" parent="Ground" unique_id=2038577434 instance=ExtResource("ground_tile")]
 position = Vector2(768, 553)
 
-[node name="T26" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T26" parent="Ground" unique_id=287509919 instance=ExtResource("ground_tile")]
 position = Vector2(800, 553)
 
-[node name="T27" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T27" parent="Ground" unique_id=480163492 instance=ExtResource("ground_tile")]
 position = Vector2(832, 553)
 
-[node name="T28" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T28" parent="Ground" unique_id=670288071 instance=ExtResource("ground_tile")]
 position = Vector2(864, 553)
 
-[node name="T29" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T29" parent="Ground" unique_id=1045190504 instance=ExtResource("ground_tile")]
 position = Vector2(896, 553)
 
-[node name="T30" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T30" parent="Ground" unique_id=1984643549 instance=ExtResource("ground_tile")]
 position = Vector2(928, 553)
 
-[node name="T31" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T31" parent="Ground" unique_id=265515348 instance=ExtResource("ground_tile")]
 position = Vector2(960, 553)
 
-[node name="T32" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T32" parent="Ground" unique_id=297054958 instance=ExtResource("ground_tile")]
 position = Vector2(992, 553)
 
-[node name="T33" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T33" parent="Ground" unique_id=45502515 instance=ExtResource("ground_tile")]
 position = Vector2(1024, 553)
 
-[node name="T34" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T34" parent="Ground" unique_id=2091252414 instance=ExtResource("ground_tile")]
 position = Vector2(1056, 553)
 
-[node name="T35" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T35" parent="Ground" unique_id=80283734 instance=ExtResource("ground_tile")]
 position = Vector2(1088, 553)
 
-[node name="T36" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T36" parent="Ground" unique_id=951100220 instance=ExtResource("ground_tile")]
 position = Vector2(1120, 553)
 
-[node name="T37" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T37" parent="Ground" unique_id=428877227 instance=ExtResource("ground_tile")]
 position = Vector2(1152, 553)
 
-[node name="T38" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T38" parent="Ground" unique_id=1639022987 instance=ExtResource("ground_tile")]
 position = Vector2(1184, 553)
 
-[node name="T39" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T39" parent="Ground" unique_id=1806632950 instance=ExtResource("ground_tile")]
 position = Vector2(1216, 553)
 
-[node name="T40" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T40" parent="Ground" unique_id=1529261650 instance=ExtResource("ground_tile")]
 position = Vector2(1248, 553)
 
-[node name="T41" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T41" parent="Ground" unique_id=1187634418 instance=ExtResource("ground_tile")]
 position = Vector2(1280, 553)
 
-[node name="T42" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T42" parent="Ground" unique_id=2106238625 instance=ExtResource("ground_tile")]
 position = Vector2(1312, 553)
 
-[node name="T43" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T43" parent="Ground" unique_id=1343345955 instance=ExtResource("ground_tile")]
 position = Vector2(1344, 553)
 
-[node name="T44" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T44" parent="Ground" unique_id=1528387051 instance=ExtResource("ground_tile")]
 position = Vector2(1376, 553)
 
-[node name="T45" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T45" parent="Ground" unique_id=447385389 instance=ExtResource("ground_tile")]
 position = Vector2(1408, 553)
 
-[node name="T46" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T46" parent="Ground" unique_id=1325519097 instance=ExtResource("ground_tile")]
 position = Vector2(1440, 553)
 
-[node name="T47" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T47" parent="Ground" unique_id=1957284138 instance=ExtResource("ground_tile")]
 position = Vector2(1472, 553)
 
-[node name="T48" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T48" parent="Ground" unique_id=1829869325 instance=ExtResource("ground_tile")]
 position = Vector2(1504, 553)
 
-[node name="T49" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T49" parent="Ground" unique_id=1742017864 instance=ExtResource("ground_tile")]
 position = Vector2(1536, 553)
 
-[node name="T50" parent="Ground" instance=ExtResource("ground_tile")]
+[node name="T50" parent="Ground" unique_id=1162276431 instance=ExtResource("ground_tile")]
 position = Vector2(1568, 553)
+
+[node name="T51" parent="Ground" unique_id=620296663 instance=ExtResource("ground_tile")]
+position = Vector2(1600, 553)
+
+[node name="T52" parent="Ground" unique_id=810737071 instance=ExtResource("ground_tile")]
+position = Vector2(1632, 553)
+
+[node name="T53" parent="Ground" unique_id=380450522 instance=ExtResource("ground_tile")]
+position = Vector2(1664, 553)
+
+[node name="T54" parent="Ground" unique_id=1095455650 instance=ExtResource("ground_tile")]
+position = Vector2(1696, 553)
+
+[node name="T55" parent="Ground" unique_id=66365043 instance=ExtResource("ground_tile")]
+position = Vector2(1728, 553)
+
+[node name="T56" parent="Ground" unique_id=1621837778 instance=ExtResource("ground_tile")]
+position = Vector2(1760, 553)
+
+[node name="T57" parent="Ground" unique_id=1131126109 instance=ExtResource("ground_tile")]
+position = Vector2(1792, 553)
+
+[node name="T58" parent="Ground" unique_id=1655452389 instance=ExtResource("ground_tile")]
+position = Vector2(1824, 553)
+
+[node name="T59" parent="Ground" unique_id=2127690584 instance=ExtResource("ground_tile")]
+position = Vector2(1856, 553)
+
+[node name="T60" parent="Ground" unique_id=296643475 instance=ExtResource("ground_tile")]
+position = Vector2(1888, 553)
+
+[node name="T61" parent="Ground" unique_id=1563345711 instance=ExtResource("ground_tile")]
+position = Vector2(1920, 553)
+
+[node name="T62" parent="Ground" unique_id=1462127605 instance=ExtResource("ground_tile")]
+position = Vector2(1952, 553)
+
+[node name="T63" parent="Ground" unique_id=304108862 instance=ExtResource("ground_tile")]
+position = Vector2(1984, 553)
+
+[node name="T64" parent="Ground" unique_id=1986538981 instance=ExtResource("ground_tile")]
+position = Vector2(2016, 553)
+
+[node name="T65" parent="Ground" unique_id=48087168 instance=ExtResource("ground_tile")]
+position = Vector2(2048, 553)
+
+[node name="T66" parent="Ground" unique_id=1680810264 instance=ExtResource("ground_tile")]
+position = Vector2(2080, 553)
+
+[node name="T67" parent="Ground" unique_id=1776704311 instance=ExtResource("ground_tile")]
+position = Vector2(2112, 553)
+
+[node name="T68" parent="Ground" unique_id=524933691 instance=ExtResource("ground_tile")]
+position = Vector2(2144, 553)
+
+[node name="T69" parent="Ground" unique_id=1401530811 instance=ExtResource("ground_tile")]
+position = Vector2(2176, 553)
+
+[node name="T70" parent="Ground" unique_id=100816610 instance=ExtResource("ground_tile")]
+position = Vector2(2208, 553)
+
+[node name="T71" parent="Ground" unique_id=724773106 instance=ExtResource("ground_tile")]
+position = Vector2(2240, 553)
+
+[node name="T72" parent="Ground" unique_id=1210919352 instance=ExtResource("ground_tile")]
+position = Vector2(2272, 553)
+
+[node name="T73" parent="Ground" unique_id=1626187614 instance=ExtResource("ground_tile")]
+position = Vector2(2304, 553)
+
+[node name="T74" parent="Ground" unique_id=1822877249 instance=ExtResource("ground_tile")]
+position = Vector2(2336, 553)
+
+[node name="T75" parent="Ground" unique_id=595862889 instance=ExtResource("ground_tile")]
+position = Vector2(2368, 553)
+
+[node name="T76" parent="Ground" unique_id=1933370610 instance=ExtResource("ground_tile")]
+position = Vector2(2400, 553)
+
+[node name="T77" parent="Ground" unique_id=829932972 instance=ExtResource("ground_tile")]
+position = Vector2(2432, 553)
+
+[node name="T78" parent="Ground" unique_id=154725995 instance=ExtResource("ground_tile")]
+position = Vector2(2464, 553)
+
+[node name="T79" parent="Ground" unique_id=1691649980 instance=ExtResource("ground_tile")]
+position = Vector2(2496, 553)
+
+[node name="T80" parent="Ground" unique_id=198476634 instance=ExtResource("ground_tile")]
+position = Vector2(2528, 553)
+
+[node name="T81" parent="Ground" unique_id=668787946 instance=ExtResource("ground_tile")]
+position = Vector2(2560, 553)
+
+[node name="T82" parent="Ground" unique_id=1835170551 instance=ExtResource("ground_tile")]
+position = Vector2(2592, 553)
+
+[node name="T83" parent="Ground" unique_id=1822671403 instance=ExtResource("ground_tile")]
+position = Vector2(2624, 553)
+
+[node name="T84" parent="Ground" unique_id=1398301193 instance=ExtResource("ground_tile")]
+position = Vector2(2656, 553)
+
+[node name="T85" parent="Ground" unique_id=395898974 instance=ExtResource("ground_tile")]
+position = Vector2(2688, 553)
+
+[node name="T86" parent="Ground" unique_id=2003344978 instance=ExtResource("ground_tile")]
+position = Vector2(2720, 553)
+
+[node name="T87" parent="Ground" unique_id=1514044506 instance=ExtResource("ground_tile")]
+position = Vector2(2752, 553)
+
+[node name="T88" parent="Ground" unique_id=660461415 instance=ExtResource("ground_tile")]
+position = Vector2(2784, 553)
+
+[node name="T89" parent="Ground" unique_id=1987393029 instance=ExtResource("ground_tile")]
+position = Vector2(2816, 553)
+
+[node name="T90" parent="Ground" unique_id=800030940 instance=ExtResource("ground_tile")]
+position = Vector2(2848, 553)
+
+[node name="T91" parent="Ground" unique_id=1468125127 instance=ExtResource("ground_tile")]
+position = Vector2(2880, 553)
+
+[node name="T92" parent="Ground" unique_id=1211524440 instance=ExtResource("ground_tile")]
+position = Vector2(2912, 553)
+
+[node name="T93" parent="Ground" unique_id=340615102 instance=ExtResource("ground_tile")]
+position = Vector2(2944, 553)
+
+[node name="T94" parent="Ground" unique_id=1744123875 instance=ExtResource("ground_tile")]
+position = Vector2(2976, 553)
+
+[node name="T95" parent="Ground" unique_id=529453225 instance=ExtResource("ground_tile")]
+position = Vector2(3008, 553)
+
+[node name="T96" parent="Ground" unique_id=517718759 instance=ExtResource("ground_tile")]
+position = Vector2(3040, 553)
+
+[node name="T97" parent="Ground" unique_id=136389136 instance=ExtResource("ground_tile")]
+position = Vector2(3072, 553)
+
+[node name="T98" parent="Ground" unique_id=1808109683 instance=ExtResource("ground_tile")]
+position = Vector2(3104, 553)
+
+[node name="T99" parent="Ground" unique_id=334760130 instance=ExtResource("ground_tile")]
+position = Vector2(3136, 553)
+
+[node name="T100" parent="Ground" unique_id=574321992 instance=ExtResource("ground_tile")]
+position = Vector2(3168, 553)
+
+[node name="T101" parent="Ground" unique_id=1371109655 instance=ExtResource("ground_tile")]
+position = Vector2(3200, 553)
+
+[node name="T102" parent="Ground" unique_id=2111446132 instance=ExtResource("ground_tile")]
+position = Vector2(3232, 553)
+
+[node name="T103" parent="Ground" unique_id=447344620 instance=ExtResource("ground_tile")]
+position = Vector2(3264, 553)
+
+[node name="T104" parent="Ground" unique_id=1784953480 instance=ExtResource("ground_tile")]
+position = Vector2(3296, 553)
+
+[node name="T105" parent="Ground" unique_id=425128006 instance=ExtResource("ground_tile")]
+position = Vector2(3328, 553)
+
+[node name="T106" parent="Ground" unique_id=1834225486 instance=ExtResource("ground_tile")]
+position = Vector2(3360, 553)
+
+[node name="T107" parent="Ground" unique_id=1112642493 instance=ExtResource("ground_tile")]
+position = Vector2(3392, 553)
+
+[node name="T108" parent="Ground" unique_id=830521574 instance=ExtResource("ground_tile")]
+position = Vector2(3424, 553)
+
+[node name="T109" parent="Ground" unique_id=281500664 instance=ExtResource("ground_tile")]
+position = Vector2(3456, 553)
+
+[node name="T110" parent="Ground" unique_id=1216818465 instance=ExtResource("ground_tile")]
+position = Vector2(3488, 553)
+
+[node name="T111" parent="Ground" unique_id=117618393 instance=ExtResource("ground_tile")]
+position = Vector2(3520, 553)
+
+[node name="T112" parent="Ground" unique_id=687295507 instance=ExtResource("ground_tile")]
+position = Vector2(3552, 553)
+
+[node name="T113" parent="Ground" unique_id=835093227 instance=ExtResource("ground_tile")]
+position = Vector2(3584, 553)
 
 [node name="CanvasLayer" parent="." unique_id=574447467 instance=ExtResource("10_jv55r")]
 
-[node name="T51" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1600, 553)
+[node name="Covers" type="Node2D" parent="." unique_id=1360778926]
 
-[node name="T52" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1632, 553)
-
-[node name="T53" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1664, 553)
-
-[node name="T54" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1696, 553)
-
-[node name="T55" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1728, 553)
-
-[node name="T56" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1760, 553)
-
-[node name="T57" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1792, 553)
-
-[node name="T58" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1824, 553)
-
-[node name="T59" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1856, 553)
-
-[node name="T60" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1888, 553)
-
-[node name="T61" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1920, 553)
-
-[node name="T62" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1952, 553)
-
-[node name="T63" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(1984, 553)
-
-[node name="T64" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2016, 553)
-
-[node name="T65" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2048, 553)
-
-[node name="T66" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2080, 553)
-
-[node name="T67" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2112, 553)
-
-[node name="T68" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2144, 553)
-
-[node name="T69" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2176, 553)
-
-[node name="T70" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2208, 553)
-
-[node name="T71" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2240, 553)
-
-[node name="T72" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2272, 553)
-
-[node name="T73" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2304, 553)
-
-[node name="T74" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2336, 553)
-
-[node name="T75" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2368, 553)
-
-[node name="T76" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2400, 553)
-
-[node name="T77" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2432, 553)
-
-[node name="T78" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2464, 553)
-
-[node name="T79" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2496, 553)
-
-[node name="T80" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2528, 553)
-
-[node name="T81" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2560, 553)
-
-[node name="T82" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2592, 553)
-
-[node name="T83" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2624, 553)
-
-[node name="T84" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2656, 553)
-
-[node name="T85" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2688, 553)
-
-[node name="T86" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2720, 553)
-
-[node name="T87" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2752, 553)
-
-[node name="T88" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2784, 553)
-
-[node name="T89" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2816, 553)
-
-[node name="T90" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2848, 553)
-
-[node name="T91" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2880, 553)
-
-[node name="T92" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2912, 553)
-
-[node name="T93" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2944, 553)
-
-[node name="T94" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(2976, 553)
-
-[node name="T95" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3008, 553)
-
-[node name="T96" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3040, 553)
-
-[node name="T97" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3072, 553)
-
-[node name="T98" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3104, 553)
-
-[node name="T99" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3136, 553)
-
-[node name="T100" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3168, 553)
-
-[node name="T101" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3200, 553)
-
-[node name="T102" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3232, 553)
-
-[node name="T103" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3264, 553)
-
-[node name="T104" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3296, 553)
-
-[node name="T105" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3328, 553)
-
-[node name="T106" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3360, 553)
-
-[node name="T107" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3392, 553)
-
-[node name="T108" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3424, 553)
-
-[node name="T109" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3456, 553)
-
-[node name="T110" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3488, 553)
-
-[node name="T111" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3520, 553)
-
-[node name="T112" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3552, 553)
-
-[node name="T113" parent="Ground" instance=ExtResource("ground_tile")]
-position = Vector2(3584, 553)
-
-[node name="Covers" type="Node2D" parent="."]
-
-[node name="Cover1" parent="Covers" instance=ExtResource("cv_tree_1")]
+[node name="Cover1" parent="Covers" unique_id=339661565 instance=ExtResource("cv_tree_1")]
 position = Vector2(80, 553)
 
-[node name="Cover2" parent="Covers" instance=ExtResource("cv_bush")]
+[node name="Cover2" parent="Covers" unique_id=30577958 instance=ExtResource("cv_bush")]
 position = Vector2(330, 553)
 
-[node name="Cover3" parent="Covers" instance=ExtResource("cv_tree_2")]
+[node name="Cover3" parent="Covers" unique_id=281393279 instance=ExtResource("cv_tree_2")]
 position = Vector2(600, 553)
 
-[node name="Cover4" parent="Covers" instance=ExtResource("cv_tree_1")]
+[node name="Cover4" parent="Covers" unique_id=115229196 instance=ExtResource("cv_tree_1")]
 position = Vector2(900, 553)
 
-[node name="Cover5" parent="Covers" instance=ExtResource("cv_bush")]
+[node name="Cover5" parent="Covers" unique_id=499057998 instance=ExtResource("cv_bush")]
 position = Vector2(1240, 553)
 
-[node name="Cover6" parent="Covers" instance=ExtResource("cv_tree_2")]
+[node name="Cover6" parent="Covers" unique_id=1266290729 instance=ExtResource("cv_tree_2")]
 position = Vector2(1610, 553)
 
-[node name="Cover7" parent="Covers" instance=ExtResource("cv_tree_1")]
+[node name="Cover7" parent="Covers" unique_id=1914303134 instance=ExtResource("cv_tree_1")]
 position = Vector2(2010, 553)
 
-[node name="Cover8" parent="Covers" instance=ExtResource("cv_bush")]
+[node name="Cover8" parent="Covers" unique_id=1776694499 instance=ExtResource("cv_bush")]
 position = Vector2(2440, 553)
