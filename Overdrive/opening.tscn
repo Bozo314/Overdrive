@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1pmoxj7upslw" path="res://scripts/opening_scene.gd" id="1_open"]
 [ext_resource type="AudioStream" uid="uid://dixmkaeiy1e2g" path="res://sounds/freesound_community-cell-phone-hang-up-100514.mp3" id="12_rbkd8"]
 [ext_resource type="AudioStream" uid="uid://s2t7uavktt28" path="res://sounds/dragon-studio-phone-ringing-382734.mp3" id="13_ghaoo"]
-[ext_resource type="Texture2D" uid="uid://dfemk6yevgvfl" path="res://assets/rock_bg.jpg" id="14_rbkd8"]
+[ext_resource type="Texture2D" uid="uid://sveljcy4dyc4" path="res://assets/rock_bg.png" id="14_rbkd8"]
 [ext_resource type="Texture2D" uid="uid://btc0raobb1ckt" path="res://assets/vn/jenna_bad_news.png" id="jenna_bad_news"]
 [ext_resource type="Texture2D" uid="uid://dtmkdv8botcb5" path="res://assets/vn/jenna_point.png" id="jenna_point"]
 [ext_resource type="Texture2D" uid="uid://tlgk63q67w0b" path="res://assets/vn/jenna_snarky.png" id="jenna_snarky"]

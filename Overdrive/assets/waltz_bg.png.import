@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8vdsnu6howut"
-path="res://.godot/imported/waltz_bg.jpg-4a53a557637b40a3388af131a7f97d46.ctex"
+uid="uid://bg70rs5idahyl"
+path="res://.godot/imported/waltz_bg.png-c6e73b5e1a977e926d545ee07fca0319.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/waltz_bg.jpg"
-dest_files=["res://.godot/imported/waltz_bg.jpg-4a53a557637b40a3388af131a7f97d46.ctex"]
+source_file="res://assets/waltz_bg.png"
+dest_files=["res://.godot/imported/waltz_bg.png-c6e73b5e1a977e926d545ee07fca0319.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1920
 detect_3d/compress_to=1

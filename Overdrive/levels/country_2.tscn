@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_telab"]
 [ext_resource type="Script" uid="uid://cm0sgx4sifbho" path="res://scripts/beat_clock.gd" id="2_3pmsn"]
-[ext_resource type="Texture2D" uid="uid://d2xp1oykh6xo0" path="res://assets/country_bg.jpg" id="2_evw17"]
+[ext_resource type="Texture2D" uid="uid://cjfb2jyxxnf2m" path="res://assets/country_bg.png" id="2_evw17"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_3i7iw"]
-[ext_resource type="AudioStream" uid="uid://ds3oqte14rgbn" path="res://sounds/test_tick.wav" id="3_evw17"]
+[ext_resource type="AudioStream" uid="uid://br3ij2248l7vy" path="res://sounds/freesound_community-metronome-85688.mp3" id="3_evw17"]
 [ext_resource type="Script" uid="uid://due2m42gw6ps3" path="res://scripts/country.gd" id="4_3i7iw"]
 [ext_resource type="PackedScene" uid="uid://yri3qxhlnrpt" path="res://scenes/prompt.tscn" id="5_x6cgx"]
 [ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="8_3i7iw"]

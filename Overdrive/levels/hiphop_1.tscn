@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cqod0bg0t7b35"]
 
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_x3xen"]
-[ext_resource type="Texture2D" uid="uid://bixdmtskx755x" path="res://assets/hiphop_bg.jpg" id="2_17m6u"]
+[ext_resource type="Texture2D" uid="uid://bfs28dld3aoh7" path="res://assets/hiphop_bg.png" id="2_17m6u"]
 [ext_resource type="PackedScene" uid="uid://dfe80jirmls4v" path="res://player/player.tscn" id="2_76wy8"]
 [ext_resource type="Script" uid="uid://dicxbfg8r2vek" path="res://scripts/camera_2d.gd" id="3_17m6u"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_p7msu"]

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_suhkf"]
 [ext_resource type="Script" uid="uid://cm0sgx4sifbho" path="res://scripts/beat_clock.gd" id="2_dcjnt"]
-[ext_resource type="Texture2D" uid="uid://d2xp1oykh6xo0" path="res://assets/country_bg.jpg" id="2_qbpja"]
+[ext_resource type="Texture2D" uid="uid://cjfb2jyxxnf2m" path="res://assets/country_bg.png" id="2_nj3fp"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_b2p2p"]
-[ext_resource type="AudioStream" uid="uid://ds3oqte14rgbn" path="res://sounds/test_tick.wav" id="3_qbpja"]
+[ext_resource type="AudioStream" uid="uid://br3ij2248l7vy" path="res://sounds/freesound_community-metronome-85688.mp3" id="3_qbpja"]
 [ext_resource type="Script" uid="uid://due2m42gw6ps3" path="res://scripts/country.gd" id="4_b2p2p"]
 [ext_resource type="PackedScene" uid="uid://yri3qxhlnrpt" path="res://scenes/prompt.tscn" id="5_iypkk"]
 [ext_resource type="PackedScene" uid="uid://jvmb7pefo6pw" path="res://scenes/hud.tscn" id="8_b2p2p"]
@@ -22,7 +22,7 @@ beat_clock = NodePath("BeatClock")
 layer = -10
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=912918671]
-texture = ExtResource("2_qbpja")
+texture = ExtResource("2_nj3fp")
 script = ExtResource("3_b2p2p")
 
 [node name="Stage" type="Node2D" parent="." unique_id=2028012192 node_paths=PackedStringArray("beat_clock")]

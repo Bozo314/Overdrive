@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfemk6yevgvfl"
-path="res://.godot/imported/rock_bg.jpg-d4704ffabb335c2915866ca2fb7d8347.ctex"
+uid="uid://cjfb2jyxxnf2m"
+path="res://.godot/imported/country_bg.png-5a5ec98719613f0bd48584cebef58ab0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rock_bg.jpg"
-dest_files=["res://.godot/imported/rock_bg.jpg-d4704ffabb335c2915866ca2fb7d8347.ctex"]
+source_file="res://assets/country_bg.png"
+dest_files=["res://.godot/imported/country_bg.png-5a5ec98719613f0bd48584cebef58ab0.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1920
 detect_3d/compress_to=1

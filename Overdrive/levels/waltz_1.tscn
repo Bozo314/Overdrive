@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btty2h8mcy8bb"]
 
 [ext_resource type="Script" uid="uid://cnkjd3emy6xtn" path="res://levels/level.gd" id="1_63t8w"]
-[ext_resource type="Texture2D" uid="uid://8vdsnu6howut" path="res://assets/waltz_bg.jpg" id="2_5ehx5"]
+[ext_resource type="Texture2D" uid="uid://bg70rs5idahyl" path="res://assets/waltz_bg.png" id="2_5ehx5"]
 [ext_resource type="PackedScene" uid="uid://b1vhnn4qtijrt" path="res://scenes/finish.tscn" id="2_58v65"]
 [ext_resource type="Script" uid="uid://cm0sgx4sifbho" path="res://scripts/beat_clock.gd" id="2_n34tg"]
 [ext_resource type="Script" uid="uid://crxk4hadsi5rp" path="res://scripts/background.gd" id="3_p5co5"]
